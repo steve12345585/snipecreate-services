@@ -24,7 +24,7 @@ pub struct ArtcraftArgs {
   #[arg(long, global = true)]
   pub cookie_file: Option<String>,
 
-  /// Target environment: "dev" / "development" (localhost:12345) or "prod" / "production" (api.storyteller.ai).
+  /// Target environment: "dev" / "development" (localhost:12345) or "prod" / "production" (api.storyteller.invalid).
   /// [default: dev]
   #[arg(long, global = true, default_value = "dev")]
   pub environment: String,
@@ -80,7 +80,7 @@ fn parse_api_host(environment: &str) -> anyhow::Result<ApiHost> {
       Ok(ApiHost::Localhost { port: 12345 })
     }
     "prod" | "production" => {
-      info!("Environment: production (api.storyteller.ai)");
+      info!("Environment: production (api.storyteller.invalid)");
       Ok(ApiHost::Storyteller)
     }
     other => Err(anyhow!(

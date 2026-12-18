@@ -50,7 +50,7 @@ async fn seed_user(
 
   let display_name = username.clone();
   let username = username.to_lowercase();
-  let email_address = format!("{}@storyteller.ai", username);
+  let email_address = format!("{}@snipebrowser.com", username);
   let email_gravatar_hash = email_to_gravatar_hash(&email_address);
   let password_hash = bcrypt_password_hash(password)?;
 

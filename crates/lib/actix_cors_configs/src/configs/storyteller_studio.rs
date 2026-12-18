@@ -65,22 +65,22 @@ mod tests {
     #[actix_rt::test]
     async fn studio_main() {
       let production_cors = build_cors_config(ServerEnvironment::Production);
-      assert_origin_ok(&production_cors, "https://studio.storyteller.ai").await;
-      assert_origin_invalid(&production_cors, "https://studiofake.storyteller.ai").await;
+      assert_origin_ok(&production_cors, "https://studio.storyteller.invalid").await;
+      assert_origin_invalid(&production_cors, "https://studiofake.storyteller.invalid").await;
     }
 
     #[actix_rt::test]
     async fn studio_staging() {
       let production_cors = build_cors_config(ServerEnvironment::Production);
-      assert_origin_ok(&production_cors, "https://studio-staging.studio.storyteller.ai").await;
-      assert_origin_invalid(&production_cors, "https://studio-staging-fake.studio.storyteller.ai").await;
+      assert_origin_ok(&production_cors, "https://studio-staging.studio.storyteller.invalid").await;
+      assert_origin_invalid(&production_cors, "https://studio-staging-fake.studio.storyteller.invalid").await;
     }
 
     #[actix_rt::test]
     async fn studio_testing() {
       let production_cors = build_cors_config(ServerEnvironment::Production);
-      assert_origin_ok(&production_cors, "https://studio-testing.studio.storyteller.ai").await;
-      assert_origin_invalid(&production_cors, "https://studio-testing-fake.studio.storyteller.ai").await;
+      assert_origin_ok(&production_cors, "https://studio-testing.studio.storyteller.invalid").await;
+      assert_origin_invalid(&production_cors, "https://studio-testing-fake.studio.storyteller.invalid").await;
     }
 
     #[actix_rt::test]

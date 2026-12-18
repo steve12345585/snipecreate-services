@@ -35,7 +35,7 @@ const ENTERPRISE_FEATURES = [
   "Custom integrations",
 ];
 
-const CONTACT_EMAIL = "hello@storyteller.ai";
+const CONTACT_EMAIL = "hello@snipebrowser.com";
 
 // Mapping from our plan slugs to API plan slugs
 const PLAN_SLUG_MAP: Record<string, string> = {

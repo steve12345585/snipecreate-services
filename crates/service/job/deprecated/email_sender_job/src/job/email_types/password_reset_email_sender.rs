@@ -43,7 +43,7 @@ pub async fn password_reset_email_sender(job: &AvailableEmailSenderJob, job_depe
     None => {}
   }
 
-  let from_address = "Support <support@storyteller.ai>"
+  let from_address = "Support <support@snipebrowser.com>"
       .parse()
       .map_err(|err| {
         log::error!("Error parsing from address: {err}");

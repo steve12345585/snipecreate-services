@@ -92,11 +92,11 @@ export default defineConfig(() => ({
     proxy: {
       // Forward API calls to production API to avoid CORS during local dev
       '/v1': {
-        target: 'https://api.storyteller.ai',
+        target: 'https://api.storyteller.invalid',
         changeOrigin: true,
         secure: true,
         headers: {
-          Origin: 'https://api.storyteller.ai',
+          Origin: 'https://api.storyteller.invalid',
         },
       },
       // NB: `/__cdn` asset proxying lives in `cdnProxyPlugin` above — it

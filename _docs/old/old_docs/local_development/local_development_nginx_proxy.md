@@ -16,9 +16,9 @@ Set the following configs in your `/etc/hosts` file (as you would probably do ev
 127.0.0.1    api.dev.fakeyou.com
 127.0.0.1    devproxy.fakeyou.com
 
-127.0.0.1    dev.storyteller.ai
-127.0.0.1    api.dev.storyteller.ai
-127.0.0.1    devproxy.storyteller.ai
+127.0.0.1    dev.storyteller.invalid
+127.0.0.1    api.dev.storyteller.invalid
+127.0.0.1    devproxy.storyteller.invalid
 
 # Deprecated development hostnames :
 127.0.0.1    jungle.horse

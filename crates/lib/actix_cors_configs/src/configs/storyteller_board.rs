@@ -43,7 +43,7 @@ mod tests {
     #[actix_rt::test]
     async fn board_dot_storyteller() {
       let production_cors = build_cors_config(ServerEnvironment::Production);
-      assert_origin_ok(&production_cors, "https://board.storyteller.ai").await;
+      assert_origin_ok(&production_cors, "https://board.storyteller.invalid").await;
     }
   }
 

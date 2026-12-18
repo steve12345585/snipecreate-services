@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// Static landing page for desktop.getartcraft.com. No framework: index.html
+// Static landing page for desktop.snipebrowser.com. No framework: index.html
 // plus one stylesheet, so Vite is only here for dev serving and hashed
 // production assets.
 export default defineConfig(() => ({

@@ -117,19 +117,19 @@ mod tests {
 
     #[test]
     fn apex_domain() {
-      assert_eq!(check_domain("getartcraft.com"), Ok(()));
+      assert_eq!(check_domain("snipebrowser.com"), Ok(()));
     }
 
     #[test]
     fn subdomains() {
-      assert_eq!(check_domain("desktop.getartcraft.com"), Ok(()));
-      assert_eq!(check_domain("studio-staging.studio.storyteller.ai"), Ok(()));
+      assert_eq!(check_domain("desktop.snipebrowser.com"), Ok(()));
+      assert_eq!(check_domain("studio-staging.studio.storyteller.invalid"), Ok(()));
     }
 
     #[test]
     fn digits_and_hyphens_inside_labels() {
       assert_eq!(check_domain("cdn-2.fakeyou.com"), Ok(()));
-      assert_eq!(check_domain("3d.getartcraft.com"), Ok(()));
+      assert_eq!(check_domain("3d.snipebrowser.com"), Ok(()));
       assert_eq!(check_domain("pub-c8a4a5bdbdb048f286b77bdf9f786ff2.r2.dev"), Ok(()));
     }
 
@@ -162,9 +162,9 @@ mod tests {
 
     #[test]
     fn empty_labels() {
-      assert_eq!(check_domain(".getartcraft.com"), Err(EmptyLabel));
-      assert_eq!(check_domain("getartcraft.com."), Err(EmptyLabel));
-      assert_eq!(check_domain("desktop..getartcraft.com"), Err(EmptyLabel));
+      assert_eq!(check_domain(".snipebrowser.com"), Err(EmptyLabel));
+      assert_eq!(check_domain("snipebrowser.com."), Err(EmptyLabel));
+      assert_eq!(check_domain("desktop..snipebrowser.com"), Err(EmptyLabel));
       assert_eq!(check_domain("."), Err(EmptyLabel));
     }
 
@@ -180,10 +180,10 @@ mod tests {
 
     #[test]
     fn scheme_port_path_and_whitespace() {
-      assert_eq!(check_domain("https://getartcraft.com"), Err(InvalidCharacter));
-      assert_eq!(check_domain("getartcraft.com:443"), Err(InvalidCharacter));
-      assert_eq!(check_domain("getartcraft.com/"), Err(InvalidCharacter));
-      assert_eq!(check_domain(" getartcraft.com"), Err(InvalidCharacter));
+      assert_eq!(check_domain("https://snipebrowser.com"), Err(InvalidCharacter));
+      assert_eq!(check_domain("snipebrowser.com:443"), Err(InvalidCharacter));
+      assert_eq!(check_domain("snipebrowser.com/"), Err(InvalidCharacter));
+      assert_eq!(check_domain(" snipebrowser.com"), Err(InvalidCharacter));
     }
 
     #[test]
@@ -198,9 +198,9 @@ mod tests {
 
     #[test]
     fn hyphen_at_label_edge() {
-      assert_eq!(check_domain("-desktop.getartcraft.com"), Err(HyphenAtLabelEdge));
-      assert_eq!(check_domain("desktop-.getartcraft.com"), Err(HyphenAtLabelEdge));
-      assert_eq!(check_domain("getartcraft.com-"), Err(HyphenAtLabelEdge));
+      assert_eq!(check_domain("-desktop.snipebrowser.com"), Err(HyphenAtLabelEdge));
+      assert_eq!(check_domain("desktop-.snipebrowser.com"), Err(HyphenAtLabelEdge));
+      assert_eq!(check_domain("snipebrowser.com-"), Err(HyphenAtLabelEdge));
     }
 
     #[test]

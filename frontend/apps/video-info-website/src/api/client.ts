@@ -6,7 +6,7 @@ import type {
 
 // Dev: same-origin `/v1/...`, proxied to http://localhost:12345 by Vite (see
 // vite.config.ts). Prod: call the public API host directly.
-const API_BASE = import.meta.env.DEV ? '' : 'https://api.storyteller.ai';
+const API_BASE = import.meta.env.DEV ? '' : 'https://api.storyteller.invalid';
 
 // The upload endpoint persists a record (and returns its token) in addition to
 // returning the detected provenance.

@@ -8,9 +8,9 @@
 # Builds environment names the project, so the app comes from ARTCRAFT_APP. The
 # app-specific npm scripts set it inline and are the commands to configure:
 #
-#   artcraft-website (default)  getartcraft.com, root wrangler.jsonc
+#   artcraft-website (default)  snipebrowser.com, root wrangler.jsonc
 #                               npm run build:website / deploy:website
-#   artcraft-webapp             app.getartcraft.com, frontend/apps/artcraft-webapp/wrangler.jsonc
+#   artcraft-webapp             app.snipebrowser.com, frontend/apps/artcraft-webapp/wrangler.jsonc
 #                               npm run build:webapp / deploy:webapp
 #   artcraft-dashboard          dashboard.artcraft.team, frontend/apps/artcraft-dashboard/wrangler.jsonc
 #                               npm run build:dashboard / deploy:dashboard

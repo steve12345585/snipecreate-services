@@ -220,7 +220,7 @@ mod live_tests {
     use crate::utils::api_host::ApiHost;
 
     #[tokio::test]
-    #[ignore] // live: hits https://api.storyteller.ai
+    #[ignore] // live: hits https://api.storyteller.invalid
     async fn list_image_models() {
       let api_host = ApiHost::Storyteller;
       let response = omni_gen_list_image_models(OmniGenListImageModelsArgs {

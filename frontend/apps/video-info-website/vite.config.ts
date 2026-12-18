@@ -12,7 +12,7 @@ export default defineConfig(() => ({
     proxy: {
       // In dev, the browser calls same-origin `/v1/...` and Vite forwards it to
       // the local storyteller-web server — so dev hits http://localhost:12345
-      // without any CORS dance. Production builds call api.storyteller.ai
+      // without any CORS dance. Production builds call api.storyteller.invalid
       // directly (see src/api/client.ts).
       '/v1': {
         target: 'http://localhost:12345',

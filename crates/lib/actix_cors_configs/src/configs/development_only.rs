@@ -52,7 +52,7 @@ mod tests {
   async fn non_localhost_is_rejected() {
     let cors = development_only_cors();
     for origin in [
-      "https://getartcraft.com",
+      "https://snipebrowser.com",
       "http://localhost.evil.example",
       "http://evil.localhost.example",
       "http://127.0.0.2",

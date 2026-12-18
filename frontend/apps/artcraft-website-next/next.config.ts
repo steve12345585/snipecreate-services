@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
         ...["checkout_success", "checkout_cancel", "portal_closed"].map(
           (route) => ({
             source: `/${route}`,
-            destination: `https://app.getartcraft.com/checkout/${
+            destination: `https://app.snipebrowser.com/checkout/${
               route === "checkout_success" ? "success" : "cancel"
             }`,
             permanent: false,

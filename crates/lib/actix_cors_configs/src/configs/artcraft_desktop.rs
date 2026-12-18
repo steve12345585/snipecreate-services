@@ -17,7 +17,7 @@ mod tests {
   use crate::cors::build_cors_config;
   use crate::testing::{assert_origin_invalid, assert_origin_ok};
 
-  const DESKTOP_ORIGIN: &str = "https://desktop.getartcraft.com";
+  const DESKTOP_ORIGIN: &str = "https://desktop.snipebrowser.com";
 
   #[actix_rt::test]
   async fn desktop_requests_and_preflights_allow_credentials() {
@@ -48,10 +48,10 @@ mod tests {
   async fn desktop_origin_is_an_exact_https_allowlist_entry() {
     let cors = build_cors_config(ServerEnvironment::Production);
     for origin in [
-      "http://desktop.getartcraft.com",
-      "https://desktop.getartcraft.com:8443",
-      "https://desktop.getartcraft.com.example.com",
-      "https://sub.desktop.getartcraft.com",
+      "http://desktop.snipebrowser.com",
+      "https://desktop.snipebrowser.com:8443",
+      "https://desktop.snipebrowser.com.example.com",
+      "https://sub.desktop.snipebrowser.com",
     ] {
       assert_origin_invalid(&cors, origin).await;
     }
@@ -60,7 +60,7 @@ mod tests {
   #[actix_rt::test]
   async fn existing_desktop_clients_remain_allowed() {
     let cors = build_cors_config(ServerEnvironment::Production);
-    for origin in ["https://studio.storyteller.ai", "http://tauri.localhost", "tauri://localhost"] {
+    for origin in ["https://studio.storyteller.invalid", "http://tauri.localhost", "tauri://localhost"] {
       assert_origin_ok(&cors, origin).await;
     }
   }

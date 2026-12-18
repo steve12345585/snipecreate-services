@@ -357,7 +357,7 @@ function getFlatpakCatalogItems(): FlatpakCatalogItem[] {
 
   items.push({
     repoName: "storytold/artcraft",
-    appId: "ai.artcraft.app",
+    appId: "ai.artcraft.invalid",
     release: ARTCRAFT_STUDIO_RELEASE,
     channel: "stable",
   });
@@ -365,7 +365,7 @@ function getFlatpakCatalogItems(): FlatpakCatalogItem[] {
   if (studioNightly?.flatpak) {
     items.push({
       repoName: "storytold/artcraft",
-      appId: "ai.artcraft.app.nightly",
+      appId: "ai.artcraft.invalid.nightly",
       release: { version: studioNightly.version, assets: [] },
       channel: "nightly",
     });

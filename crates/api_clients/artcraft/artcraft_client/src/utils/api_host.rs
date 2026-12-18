@@ -13,7 +13,7 @@ pub enum ApiHost {
 impl ApiHost {
   pub fn to_api_hostname(&self) -> String {
     match self {
-      ApiHost::Storyteller => "api.storyteller.ai".to_string(),
+      ApiHost::Storyteller => "api.storyteller.invalid".to_string(),
       ApiHost::FakeYou => "api.fakeyou.com".to_string(),
       ApiHost::Localhost { port } => format!("localhost:{}", port),
     }
@@ -21,7 +21,7 @@ impl ApiHost {
 
   pub fn to_api_hostname_and_scheme(&self) -> String {
     match self {
-      ApiHost::Storyteller => "https://api.storyteller.ai".to_string(),
+      ApiHost::Storyteller => "https://api.storyteller.invalid".to_string(),
       ApiHost::FakeYou => "https://api.fakeyou.com".to_string(),
       ApiHost::Localhost { port } => format!("http://localhost:{}", port),
     }

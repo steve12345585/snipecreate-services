@@ -32,9 +32,9 @@ artcraft-services/
 │       ├── plugins/              # Shared billing and service components
 │       └── web/storyteller_web/  # Main Actix Web HTTP API
 ├── frontend/
-│   ├── apps/artcraft-webapp/       # Browser application at app.getartcraft.com
-│   ├── apps/artcraft-website-next/ # Current public website at getartcraft.com (Next.js)
-│   ├── apps/artcraft-desktop-website/ # Static landing page at desktop.getartcraft.com (Vite)
+│   ├── apps/artcraft-webapp/       # Browser application at app.snipebrowser.com
+│   ├── apps/artcraft-website-next/ # Current public website at snipebrowser.com (Next.js)
+│   ├── apps/artcraft-desktop-website/ # Static landing page at desktop.snipebrowser.com (Vite)
 │   └── libs/                      # Shared React components and TypeScript libraries
 └── Cargo.toml                    # Rust workspace
 ```
@@ -49,12 +49,12 @@ app:
 1. **Current public website (Next.js):**
    [frontend/apps/artcraft-website-next/src/lib/download-links.ts](frontend/apps/artcraft-website-next/src/lib/download-links.ts).
    This controls the installer links and visible version at
-   `https://getartcraft.com/download`. Add the release to `DOWNLOAD_HISTORY`
+   `https://snipebrowser.com/download`. Add the release to `DOWNLOAD_HISTORY`
    (newest first), then update both version selectors.
 2. **Browser webapp:**
    [frontend/apps/artcraft-webapp/src/config/github_download_links.ts](frontend/apps/artcraft-webapp/src/config/github_download_links.ts).
    Update both version constants; these links are used by the welcome and
-   checkout-success pages at `app.getartcraft.com`.
+   checkout-success pages at `app.snipebrowser.com`.
 
 Keep previous releases for rollback. The Next.js download page reads its visible
 version from `DOWNLOAD_VERSIONS`, which uses the same selectors as the URLs; do

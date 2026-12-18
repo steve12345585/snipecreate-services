@@ -136,12 +136,12 @@ test.describe("Linux Package Repositories (APT, RPM & Pacman)", () => {
   });
 
   test("generates APT sources configs with trusted=yes", async () => {
-    const list = await generateAptSourcesList("https://getartcraft.com");
-    expect(list).toBe("deb [trusted=yes] https://getartcraft.com/apt stable main\n");
+    const list = await generateAptSourcesList("https://snipebrowser.com");
+    expect(list).toBe("deb [trusted=yes] https://snipebrowser.com/apt stable main\n");
 
-    const sources = await generateAptSourcesDeb822("https://getartcraft.com");
+    const sources = await generateAptSourcesDeb822("https://snipebrowser.com");
     expect(sources).toContain("Types: deb");
-    expect(sources).toContain("URIs: https://getartcraft.com/apt");
+    expect(sources).toContain("URIs: https://snipebrowser.com/apt");
     expect(sources).toContain("Architectures: amd64 arm64 riscv64");
     expect(sources).toContain("Trusted: yes");
   });
@@ -187,9 +187,9 @@ test.describe("Linux Package Repositories (APT, RPM & Pacman)", () => {
   });
 
   test("generates RPM repo config with gpgcheck=0", async () => {
-    const repo = await generateRpmRepoConfig("https://getartcraft.com");
+    const repo = await generateRpmRepoConfig("https://snipebrowser.com");
     expect(repo).toContain("[artcraft]");
-    expect(repo).toContain("baseurl=https://getartcraft.com/rpm");
+    expect(repo).toContain("baseurl=https://snipebrowser.com/rpm");
     expect(repo).toContain("gpgcheck=0");
   });
 
@@ -253,7 +253,7 @@ test.describe("Linux Package Repositories (APT, RPM & Pacman)", () => {
     // install; the config for this deployment does not ask for signatures either.
     const filename = `pdfcraft-${pdf}-linux-x86_64.pkg.tar.zst.sig`;
     const response = await getArchPackage(
-      new Request(`https://getartcraft.com/arch/x86_64/${filename}`),
+      new Request(`https://snipebrowser.com/arch/x86_64/${filename}`),
       { params: Promise.resolve({ arch: "x86_64", filename }) },
     );
     expect(response.status).toBe(404);
@@ -265,7 +265,7 @@ test.describe("Linux Package Repositories (APT, RPM & Pacman)", () => {
 
     const proxiedReq = new Request("http://localhost:3000/apt/artcraft.sources", {
       headers: {
-        "x-forwarded-host": "getartcraft.com",
+        "x-forwarded-host": "snipebrowser.com",
         "x-forwarded-proto": "https",
       },
     });
@@ -286,16 +286,16 @@ test.describe("Linux Package Repositories (APT, RPM & Pacman)", () => {
         host: "artcraft.internal:4210",
       },
     });
-    expect(getRequestBaseUrl(hostHeaderReq)).toBe("https://getartcraft.com");
+    expect(getRequestBaseUrl(hostHeaderReq)).toBe("https://snipebrowser.com");
     const preview = new Request("https://deploy-preview-204--artcraft-website-next.netlify.app/apt/artcraft.sources", {
       headers: { "x-forwarded-host": "attacker.example" },
     });
     expect(getRequestBaseUrl(preview)).toBe("https://deploy-preview-204--artcraft-website-next.netlify.app");
 
-    const cfPreview = new Request("https://feat-sample.getartcraft.dev/apt/artcraft.sources", {
+    const cfPreview = new Request("https://feat-sample.getartcraft.invalid/apt/artcraft.sources", {
       headers: { "x-forwarded-host": "attacker.example" },
     });
-    expect(getRequestBaseUrl(cfPreview)).toBe("https://feat-sample.getartcraft.dev");
+    expect(getRequestBaseUrl(cfPreview)).toBe("https://feat-sample.getartcraft.invalid");
 
     const cfWorkersPreview = new Request(
       "https://feat-sample-artcraft-services.account.workers.dev/apt/artcraft.sources",
@@ -423,7 +423,7 @@ optdepend = cups: printing support
   test("refuses pacman entries that pacman would split differently", () => {
     expect(assertPacmanEntry("ai.storyteller.gridcraft.nightly", "0.19.1nightly.20261129.1.g01c94182f5dd-1"))
       .toBe("ai.storyteller.gridcraft.nightly-0.19.1nightly.20261129.1.g01c94182f5dd-1");
-    expect(assertPacmanEntry("ai.artcraft.app", "1:0.41.1-1")).toBe("ai.artcraft.app-1:0.41.1-1");
+    expect(assertPacmanEntry("ai.artcraft.invalid", "1:0.41.1-1")).toBe("ai.artcraft.invalid-1:0.41.1-1");
     // The entry that made pacman report "name mismatch" and "version mismatch" for every nightly.
     expect(() => assertPacmanEntry("ai.storyteller.gridcraft-nightly", "0.19.1-nightly.20261129-1")).toThrow();
     expect(() => assertPacmanEntry("ai.storyteller.gridcraft", "0.20.0")).toThrow();
@@ -468,9 +468,9 @@ optdepend = cups: printing support
   });
 
   test("generates valid pacman sync database and repo config", async () => {
-    const repoConfig = await generatePacmanRepoConfig("https://getartcraft.com");
+    const repoConfig = await generatePacmanRepoConfig("https://snipebrowser.com");
     expect(repoConfig).toContain("[artcraft]");
-    expect(repoConfig).toContain("Server = https://getartcraft.com/arch/$arch");
+    expect(repoConfig).toContain("Server = https://snipebrowser.com/arch/$arch");
     expect(repoConfig).toContain("SigLevel = Optional TrustAll");
 
     const x86Db = await generatePacmanDb("x86_64");
@@ -564,21 +564,21 @@ test.describe("signed repositories", () => {
   });
 
   test("points APT, DNF and pacman at the published key instead of trusting blindly", async () => {
-    expect(await generateAptSourcesList("https://getartcraft.com")).toBe(
-      "deb [signed-by=/etc/apt/keyrings/artcraft.gpg] https://getartcraft.com/apt stable main\n",
+    expect(await generateAptSourcesList("https://snipebrowser.com")).toBe(
+      "deb [signed-by=/etc/apt/keyrings/artcraft.gpg] https://snipebrowser.com/apt stable main\n",
     );
 
-    const sources = await generateAptSourcesDeb822("https://getartcraft.com");
+    const sources = await generateAptSourcesDeb822("https://snipebrowser.com");
     expect(sources).toContain("Signed-By: /etc/apt/keyrings/artcraft.gpg");
     expect(sources).not.toContain("Trusted: yes");
 
-    const repo = await generateRpmRepoConfig("https://getartcraft.com");
+    const repo = await generateRpmRepoConfig("https://snipebrowser.com");
     expect(repo).toContain("repo_gpgcheck=1");
     expect(repo).toContain("gpgcheck=1");
     expect(repo).not.toContain("gpgcheck=0");
-    expect(repo).toContain("gpgkey=https://getartcraft.com/keys/artcraft.asc");
+    expect(repo).toContain("gpgkey=https://snipebrowser.com/keys/artcraft.asc");
 
-    const pacmanConfig = await generatePacmanRepoConfig("https://getartcraft.com");
+    const pacmanConfig = await generatePacmanRepoConfig("https://snipebrowser.com");
     // Both the sync database and every downloaded package must be signed.
     expect(pacmanConfig).toContain("SigLevel = Required DatabaseRequired");
     expect(pacmanConfig).not.toContain("TrustAll");
@@ -606,7 +606,7 @@ test.describe("signed repositories", () => {
   test("redirects arch package signature downloads to the release asset", async () => {
     const filename = `pdfcraft-${pdf}-linux-x86_64.pkg.tar.zst.sig`;
     const response = await getArchPackage(
-      new Request(`https://getartcraft.com/arch/x86_64/${filename}`),
+      new Request(`https://snipebrowser.com/arch/x86_64/${filename}`),
       { params: Promise.resolve({ arch: "x86_64", filename }) },
     );
 
@@ -618,7 +618,7 @@ test.describe("signed repositories", () => {
     // Uncatalogued versions have no release asset to redirect to.
     const unknown = "pdfcraft-9.9.9-linux-x86_64.pkg.tar.zst.sig";
     const missing = await getArchPackage(
-      new Request(`https://getartcraft.com/arch/x86_64/${unknown}`),
+      new Request(`https://snipebrowser.com/arch/x86_64/${unknown}`),
       { params: Promise.resolve({ arch: "x86_64", filename: unknown }) },
     );
     expect(missing.status).toBe(404);
@@ -693,7 +693,7 @@ test.describe("signed repositories", () => {
     expect(await isRepoSigningConfigured()).toBe(false);
     expect(await signDetachedArmored("Release")).toBeNull();
     expect(await getSigningPublicKey()).toBeNull();
-    expect(await generateAptSourcesDeb822("https://getartcraft.com")).toContain("Trusted: yes");
+    expect(await generateAptSourcesDeb822("https://snipebrowser.com")).toContain("Trusted: yes");
   });
 
   test("signature routes return 404 before generating metadata without a key", async () => {
@@ -702,10 +702,10 @@ test.describe("signed repositories", () => {
     const rpmProps = { params: Promise.resolve({ arch: "x86_64" }) };
     const archProps = { params: Promise.resolve({ arch: "x86_64" }) };
 
-    expect((await getInRelease(new Request("https://getartcraft.com/apt/dists/stable/InRelease"), aptProps)).status).toBe(404);
-    expect((await getReleaseGpg(new Request("https://getartcraft.com/apt/dists/stable/Release.gpg"), aptProps)).status).toBe(404);
-    expect((await getRpmSignature(new Request("https://getartcraft.com/rpm/x86_64/repodata/repomd.xml.asc"), rpmProps)).status).toBe(404);
-    expect((await getArchSignature(new Request("https://getartcraft.com/arch/x86_64/artcraft.db.sig"), archProps)).status).toBe(404);
+    expect((await getInRelease(new Request("https://snipebrowser.com/apt/dists/stable/InRelease"), aptProps)).status).toBe(404);
+    expect((await getReleaseGpg(new Request("https://snipebrowser.com/apt/dists/stable/Release.gpg"), aptProps)).status).toBe(404);
+    expect((await getRpmSignature(new Request("https://snipebrowser.com/rpm/x86_64/repodata/repomd.xml.asc"), rpmProps)).status).toBe(404);
+    expect((await getArchSignature(new Request("https://snipebrowser.com/arch/x86_64/artcraft.db.sig"), archProps)).status).toBe(404);
   });
 
   test("serves verifiable signatures and the public key from the routes", async () => {
@@ -713,7 +713,7 @@ test.describe("signed repositories", () => {
     const fingerprint = publicKey.getFingerprint().toUpperCase();
 
     const inRelease = await getInRelease(
-      new Request("https://getartcraft.com/apt/dists/stable/InRelease"),
+      new Request("https://snipebrowser.com/apt/dists/stable/InRelease"),
       { params: Promise.resolve({ distribution: "stable" }) },
     );
     expect(inRelease.status).toBe(200);
@@ -725,7 +725,7 @@ test.describe("signed repositories", () => {
 
     const release = await generateAptRelease();
     const releaseGpg = await getReleaseGpg(
-      new Request("https://getartcraft.com/apt/dists/stable/Release.gpg"),
+      new Request("https://snipebrowser.com/apt/dists/stable/Release.gpg"),
       { params: Promise.resolve({ distribution: "stable" }) },
     );
     expect(releaseGpg.status).toBe(200);
@@ -738,7 +738,7 @@ test.describe("signed repositories", () => {
 
     for (const arch of VALID_RPM_ARCHES) {
       const response = await getRpmSignature(
-        new Request(`https://getartcraft.com/rpm/${arch}/repodata/repomd.xml.asc`),
+        new Request(`https://snipebrowser.com/rpm/${arch}/repodata/repomd.xml.asc`),
         { params: Promise.resolve({ arch }) },
       );
       expect(response.status).toBe(200);
@@ -752,7 +752,7 @@ test.describe("signed repositories", () => {
 
     for (const arch of VALID_PACMAN_ARCHES) {
       const response = await getArchSignature(
-        new Request(`https://getartcraft.com/arch/${arch}/artcraft.db.sig`),
+        new Request(`https://snipebrowser.com/arch/${arch}/artcraft.db.sig`),
         { params: Promise.resolve({ arch }) },
       );
       expect(response.status).toBe(200);

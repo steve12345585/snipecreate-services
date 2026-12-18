@@ -34,10 +34,10 @@ mod tests {
     for is_production in [true, false] {
       let cors = isolated_cors(add_artcraft_website, is_production);
       for origin in [
-        "https://getartcraft.com",
-        "https://www.getartcraft.com",
-        "https://artcraft.ai",
-        "https://www.artcraft.ai",
+        "https://snipebrowser.com",
+        "https://www.snipebrowser.com",
+        "https://artcraft.invalid",
+        "https://www.artcraft.invalid",
       ] {
         assert_exact_https_origin(&cors, origin).await;
       }

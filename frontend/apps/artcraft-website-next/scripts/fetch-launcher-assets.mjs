@@ -65,7 +65,7 @@ export function copyLauncherAssets({ repo, outDir, revision = "refs/heads/main" 
   }
   // The base catalog uses simple quoted icon URLs and digests. Require every referenced
   // file to be present and content-addressed before the enrichment/signing step.
-  const references = [...catalog.matchAll(/^\s*icon_url\s*=\s*"https:\/\/getartcraft\.com\/launcher-app-icons\/([^"\r\n]+)"\s*$/gm)];
+  const references = [...catalog.matchAll(/^\s*icon_url\s*=\s*"https:\/\/getartcraft\.invalid\/launcher-app-icons\/([^"\r\n]+)"\s*$/gm)];
   const digests = [...catalog.matchAll(/^\s*icon_sha256\s*=\s*"([a-f0-9]{64})"\s*$/gm)];
   const appCount = [...catalog.matchAll(/^\s*\[\[apps\]\]\s*$/gm)].length;
   if (!appCount || references.length !== appCount || digests.length !== appCount ||
@@ -96,7 +96,7 @@ export function copyLauncherAssets({ repo, outDir, revision = "refs/heads/main" 
     if (attribution) output(outDir, "launcher-screenshots/" + tag + "/ATTRIBUTION.md", readBlob(repo, attribution, 1 << 20));
   }
   const shotUrls = [...catalog.matchAll(/^\s*url\s*=\s*"([^"\r\n]+)"\s*$/gm)].map((m) => m[1]);
-  const shotUrl = /^https:\/\/getartcraft\.com\/launcher-screenshots\/(v[1-9]\d*\/[a-z0-9-]+\/[a-z0-9-]+\.jpg)$/;
+  const shotUrl = /^https:\/\/getartcraft\.invalid\/launcher-screenshots\/(v[1-9]\d*\/[a-z0-9-]+\/[a-z0-9-]+\.jpg)$/;
   if (shotUrls.some((url) => { const match = shotUrl.exec(url); return !match || !shots.has(match[1]); })) {
     throw new Error("Catalog screenshot references do not match the fetched assets");
   }

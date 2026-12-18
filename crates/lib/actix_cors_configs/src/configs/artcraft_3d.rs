@@ -31,8 +31,8 @@ mod tests {
   async fn domains() {
     for is_production in [true, false] {
       let cors = isolated_cors(add_artcraft_3d, is_production);
-      assert_exact_https_origin(&cors, "https://3d.getartcraft.com").await;
-      assert_exact_https_origin(&cors, "https://3d.storyteller.ai").await;
+      assert_exact_https_origin(&cors, "https://3d.snipebrowser.com").await;
+      assert_exact_https_origin(&cors, "https://3d.storyteller.invalid").await;
     }
   }
 

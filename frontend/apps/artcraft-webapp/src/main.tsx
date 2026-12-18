@@ -53,8 +53,8 @@ setToastDelegate({
 });
 
 // Persist landing context (referral username, landing URL, referrer) to apex-
-// domain cookies so attribution survives the getartcraft.com →
-// app.getartcraft.com hop. First visit wins.
+// domain cookies so attribution survives the snipebrowser.com →
+// app.snipebrowser.com hop. First visit wins.
 if (!isLoginBridge) captureLandingContext();
 
 // Fire-and-forget: log the referral once per browser session

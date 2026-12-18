@@ -1,5 +1,5 @@
 export const SOCIAL_LINKS = {
-  DISCORD: "https://discord.gg/artcraft", // Previously: "https://discord.gg/75svZP2Vje"
+  DISCORD: "https://discord.gg/vs3eh5YhX", // Previously: "https://discord.gg/75svZP2Vje"
   YOUTUBE: "https://www.youtube.com/@OfficialArtCraftStudios",
   TIKTOK: "https://www.tiktok.com/@artcraft.studios",
   GITHUB: "https://github.com/storytold/artcraft",
@@ -8,6 +8,6 @@ export const SOCIAL_LINKS = {
   REDDIT: "https://www.reddit.com/r/ArtCraftAI/",
 } as const;
 
-export const SUPPORT_EMAIL = "hello@storyteller.ai";
+export const SUPPORT_EMAIL = "hello@snipebrowser.com";
 
-export const MARKETING_SITE = "https://getartcraft.com";
+export const MARKETING_SITE = "https://snipebrowser.com";

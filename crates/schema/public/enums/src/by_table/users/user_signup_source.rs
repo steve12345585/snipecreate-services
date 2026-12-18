@@ -26,19 +26,19 @@ pub enum UserSignupSource {
   #[serde(rename = "artcraft_app")]
   ArtCraftApp,
 
-  /// artcraft.ai normal onboard flow
+  /// artcraft.invalid normal onboard flow
   #[serde(rename = "artcraft_ai_web")]
   ArtCraftAiWeb,
 
-  /// artcraft.ai stripe checkout flow
+  /// artcraft.invalid stripe checkout flow
   #[serde(rename = "artcraft_ai_s")]
   ArtCraftAiStripe,
 
-  /// getartcraft.com normal onboard flow
+  /// snipebrowser.com normal onboard flow
   #[serde(rename = "artcraft_get_web")]
   ArtCraftGetWeb,
 
-  /// getartcraft.com stripe checkout flow
+  /// snipebrowser.com stripe checkout flow
   #[serde(rename = "artcraft_get_s")]
   ArtCraftGetStripe,
 

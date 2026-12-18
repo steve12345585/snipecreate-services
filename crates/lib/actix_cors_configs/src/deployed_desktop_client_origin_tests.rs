@@ -2,7 +2,7 @@
 //!
 //! Old ArtCraft desktop builds in the wild send one of these `Origin` headers:
 //!
-//!   * `https://studio.storyteller.ai`
+//!   * `https://studio.storyteller.invalid`
 //!   * `tauri://localhost` (macOS Tauri webview)
 //!
 //! Those builds can't be updated server-side. If the API stops allowing these
@@ -21,7 +21,7 @@ use server_environment::ServerEnvironment;
 
 use crate::cors::build_cors_config;
 
-const STORYTELLER_STUDIO_ORIGIN: &str = "https://studio.storyteller.ai";
+const STORYTELLER_STUDIO_ORIGIN: &str = "https://studio.storyteller.invalid";
 const TAURI_MAC_ORIGIN: &str = "tauri://localhost";
 
 const ENVIRONMENTS: [ServerEnvironment; 2] = [ServerEnvironment::Production, ServerEnvironment::Development];

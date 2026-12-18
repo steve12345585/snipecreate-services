@@ -242,7 +242,7 @@ export function JobsTable({
                 <TableCell className="text-xs">
                   {job.on_success_result_media_token ? (
                     <a
-                      href={`https://getartcraft.com/media/${job.on_success_result_media_token}`}
+                      href={`https://snipebrowser.com/media/${job.on_success_result_media_token}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-foreground/80 hover:underline"

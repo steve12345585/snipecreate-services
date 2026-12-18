@@ -27,10 +27,10 @@ pub fn add_legacy_storyteller_stream(cors: Cors, is_production: bool) -> Cors {
         // Storyteller.stream (Staging)
         .allowed_origin("https://staging.obs.storyteller.stream")
         .allowed_origin("https://staging.storyteller.stream")
-        // Legacy "create.storyteller.ai" (Production)
-        .allowed_origin("https://create.storyteller.ai")
-        .allowed_origin("https://obs.storyteller.ai")
-        .allowed_origin("https://ws.storyteller.ai")
+        // Legacy "create.storyteller.invalid" (Production)
+        .allowed_origin("https://create.storyteller.invalid")
+        .allowed_origin("https://obs.storyteller.invalid")
+        .allowed_origin("https://ws.storyteller.invalid")
   } else {
     cors // NB: None!
   }
@@ -79,22 +79,22 @@ mod tests {
   async fn legacy_storyteller_stream_has_no_development_origins() {
     let cors = isolated_cors(add_legacy_storyteller_stream, false);
     assert_origin_invalid(&cors, "https://storyteller.stream").await;
-    assert_origin_invalid(&cors, "https://create.storyteller.ai").await;
+    assert_origin_invalid(&cors, "https://create.storyteller.invalid").await;
   }
 
   #[actix_rt::test]
   async fn legacy_storyteller_stream_rejects_plaintext_origins_in_production() {
     let cors = isolated_cors(add_legacy_storyteller_stream, true);
-    assert_origin_ok(&cors, "https://create.storyteller.ai").await;
+    assert_origin_ok(&cors, "https://create.storyteller.invalid").await;
     assert_origin_invalid(&cors, "http://api.storyteller.stream").await;
     assert_origin_invalid(&cors, "http://obs.storyteller.stream").await;
     assert_origin_invalid(&cors, "http://storyteller.stream").await;
     assert_origin_invalid(&cors, "http://ws.storyteller.stream").await;
     assert_origin_invalid(&cors, "http://staging.obs.storyteller.stream").await;
     assert_origin_invalid(&cors, "http://staging.storyteller.stream").await;
-    assert_origin_invalid(&cors, "http://create.storyteller.ai").await;
-    assert_origin_invalid(&cors, "http://obs.storyteller.ai").await;
-    assert_origin_invalid(&cors, "http://ws.storyteller.ai").await;
+    assert_origin_invalid(&cors, "http://create.storyteller.invalid").await;
+    assert_origin_invalid(&cors, "http://obs.storyteller.invalid").await;
+    assert_origin_invalid(&cors, "http://ws.storyteller.invalid").await;
   }
 
   #[actix_rt::test]

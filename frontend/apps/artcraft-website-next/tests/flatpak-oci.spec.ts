@@ -11,7 +11,7 @@ const sha256 = (body: string) => `sha256:${createHash("sha256").update(body).dig
 /** Labels as `flatpak build-bundle --oci` writes them into an image config. */
 function imageLabels(repo: string, tag: string): Record<string, string> {
   const slug = repo.split("/")[1];
-  const appId = slug === "artcraft" ? "ai.artcraft.app" : `ai.storyteller.${slug === "craft-launcher" ? "artcraft-launcher" : slug}`;
+  const appId = slug === "artcraft" ? "ai.artcraft.invalid" : `ai.storyteller.${slug === "craft-launcher" ? "artcraft-launcher" : slug}`;
   const arch = tag.endsWith("-aarch64") ? "aarch64" : "x86_64";
   const isNightlyTag = tag.includes("nightly");
   const fullAppId = isNightlyTag ? `${appId}.nightly` : appId;
@@ -53,7 +53,7 @@ const originalReadToken = process.env.FLATPAK_OCI_READ_TOKEN;
 test.describe("Flatpak OCI Registry Index Protocol", () => {
   test("serves app flatpakref files at their public URLs", async () => {
     const response = await getFlatpakRef(
-      new Request("https://getartcraft.com/apps/pdfcraft/pdfcraft-oci.flatpakref"),
+      new Request("https://snipebrowser.com"),
       { params: Promise.resolve({ slug: "pdfcraft", filename: "pdfcraft-oci.flatpakref" }) },
     );
 
@@ -65,7 +65,7 @@ test.describe("Flatpak OCI Registry Index Protocol", () => {
 
   test("rejects a flatpakref filename that does not match its app slug", async () => {
     const response = await getFlatpakRef(
-      new Request("https://getartcraft.com/apps/pdfcraft/other-oci.flatpakref"),
+      new Request("https://snipebrowser.com"),
       { params: Promise.resolve({ slug: "pdfcraft", filename: "other-oci.flatpakref" }) },
     );
 
@@ -101,7 +101,7 @@ test.describe("Flatpak OCI Registry Index Protocol", () => {
 
     const studio = index.Results.find((r) => r.Repository === "storytold/artcraft");
     expect(studio?.Images).toHaveLength(2);
-    expect(studio?.Images[0].Labels["org.flatpak.ref"]).toBe("app/ai.artcraft.app/x86_64/stable");
+    expect(studio?.Images[0].Labels["org.flatpak.ref"]).toBe("app/ai.artcraft.invalid/x86_64/stable");
 
     const pdfcraft = index.Results.find((r) => r.Name === "storytold/pdfcraft");
     expect(pdfcraft).toBeDefined();
@@ -219,7 +219,7 @@ test.describe("Flatpak OCI Registry Index Protocol", () => {
 
   test("index routes preserve query filters and declare Netlify query variation", async () => {
     const staticResponse = await getStaticIndex(
-      new Request("https://getartcraft.com/index/static?architecture=arm64"),
+      new Request("https://snipebrowser.com/index/static?architecture=arm64"),
     );
     expect(staticResponse.status).toBe(200);
     expect(staticResponse.headers.get("netlify-vary")).toBe("query");
@@ -229,7 +229,7 @@ test.describe("Flatpak OCI Registry Index Protocol", () => {
     expect(staticImages.every((image: { Architecture: string }) => image.Architecture === "arm64")).toBe(true);
 
     const dynamicResponse = await getDynamicIndex(
-      new Request("https://getartcraft.com/index/dynamic?architecture=amd64"),
+      new Request("https://snipebrowser.com/index/dynamic?architecture=amd64"),
     );
     expect(dynamicResponse.status).toBe(200);
     expect(dynamicResponse.headers.get("netlify-vary")).toBe("query");
@@ -241,7 +241,7 @@ test.describe("Flatpak OCI Registry Index Protocol", () => {
 
   test("serves nightly flatpakref and OCI index entries when configured", async () => {
     const response = await getFlatpakRef(
-      new Request("https://getartcraft.com/apps/pdfcraft/pdfcraft-nightly-oci.flatpakref"),
+      new Request("https://snipebrowser.com"),
       { params: Promise.resolve({ slug: "pdfcraft", filename: "pdfcraft-nightly-oci.flatpakref" }) },
     );
     expect(response.status).toBe(200);

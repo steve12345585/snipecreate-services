@@ -49,23 +49,23 @@ impl Domain {
     Self { bare, https_without_path, https_with_root_path }
   }
 
-  /// eg. `desktop.getartcraft.com`
+  /// eg. `desktop.snipebrowser.com`
   pub const fn bare_domain(&self) -> &'static str {
     self.bare
   }
 
-  /// eg. `https://desktop.getartcraft.com`. This is also the browser `Origin`
+  /// eg. `https://desktop.snipebrowser.com`. This is also the browser `Origin`
   /// header value, so use it for CORS and origin allowlists.
   pub const fn https_link_without_path(&self) -> &'static str {
     self.https_without_path
   }
 
-  /// eg. `https://desktop.getartcraft.com/`
+  /// eg. `https://desktop.snipebrowser.com/`
   pub const fn https_link_with_root_path(&self) -> &'static str {
     self.https_with_root_path
   }
 
-  /// eg. `https://desktop.getartcraft.com/` as a `Url`.
+  /// eg. `https://desktop.snipebrowser.com/` as a `Url`.
   ///
   /// Parsed on first use per domain, then served from a process-wide cache,
   /// so every call returns the same `&'static Url`.

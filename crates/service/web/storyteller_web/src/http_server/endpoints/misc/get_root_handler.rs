@@ -11,7 +11,7 @@ pub async fn get_root_handler(server_state: Data<Arc<ServerState>>) -> HttpRespo
   debug!("GET /"); // NB: Google load balancer hits this a lot, and it spams.
   let body = format!(" \
       <h1>hello!</h1> \
-      <p>Are you looking for an API? <a href=\"https://discord.gg/artcraft\">Join our Discord!</a></p> \
+      <p>Are you looking for an API? <a href=\"https://discord.gg/vs3eh5YhX\">Join our Discord!</a></p> \
       <p>Maybe you want to work with us? We can pay! Get in touch!</p> \
       <p><em>storyteller-web instance: {}</em></p> \
       ", server_state.hostname);

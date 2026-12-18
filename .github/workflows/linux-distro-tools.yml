@@ -48,7 +48,7 @@ jobs:
           else
             TARGET_SHA="$COMMIT_SHA"
             SHORT_SHA="${TARGET_SHA:0:7}"
-            DEPLOY_URL="https://getartcraft.com"
+            DEPLOY_URL="https://snipebrowser.com"
             echo "Testing the production deployment of ${TARGET_SHA} at ${DEPLOY_URL}..."
           fi
 
@@ -66,7 +66,7 @@ jobs:
                   .urls |
                   [scan("https://[a-zA-Z0-9.-]+\\.(?:getartcraft\\.dev|workers\\.dev)")] |
                   .[]
-                ] | (map(select(contains("getartcraft.dev"))) | first) // first // empty
+                ] | (map(select(contains("getartcraft.invalid"))) | first) // first // empty
               ' 2>/dev/null || true)
               if [[ -n "$CF_URL" ]]; then
                 DEPLOY_URL="$CF_URL"

@@ -2,11 +2,11 @@
 //
 // The dashboard is a static Vite SPA, so the Worker serves `dist/` and only steps
 // in for `/api/*`. The dashboard calls the API with `credentials: "include"`, and
-// api.storyteller.ai is a different site than dashboard.artcraft.team, so the
+// api.storyteller.invalid is a different site than dashboard.artcraft.team, so the
 // session cookie would be third-party and browsers would drop it. Proxying keeps
 // every API call first-party — the same thing Netlify's `/api/*` rewrite did.
 
-const API_ORIGIN = "https://api.storyteller.ai";
+const API_ORIGIN = "https://api.storyteller.invalid";
 const API_PREFIX = "/api";
 
 // Minimal shape of the static-assets binding declared in wrangler.jsonc. Wrangler

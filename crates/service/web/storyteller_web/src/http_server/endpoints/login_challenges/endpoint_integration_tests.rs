@@ -26,7 +26,7 @@ use crate::http_server::endpoints::users::session_info_handler::session_info_han
 use crate::http_server::user_lookup::user_session::session_utils::session_checker::SessionChecker;
 use super::{handlers, security};
 
-const BROWSER_ORIGIN: &str = "https://getartcraft.com";
+const BROWSER_ORIGIN: &str = "https://snipebrowser.com";
 const TEST_SIGNING_KEY: &str = "local_endpoint_integration_test_key";
 
 struct EndpointHarness {

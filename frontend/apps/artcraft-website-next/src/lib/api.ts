@@ -8,7 +8,7 @@
 // so the same backend handlers serve both sites.
 
 export const API_HOST =
-  process.env.NEXT_PUBLIC_API_HOST ?? "https://api.storyteller.ai";
+  process.env.NEXT_PUBLIC_API_HOST ?? "https://api.storyteller.invalid";
 
 // Same key the shared lib uses, so a session stored by the webapp's login
 // on this origin (dev) is honored here too.

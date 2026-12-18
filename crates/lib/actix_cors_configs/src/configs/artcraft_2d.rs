@@ -28,8 +28,8 @@ mod tests {
   async fn domains() {
     for is_production in [true, false] {
       let cors = isolated_cors(add_artcraft_2d, is_production);
-      assert_exact_https_origin(&cors, "https://2d.getartcraft.com").await;
-      assert_exact_https_origin(&cors, "https://2d.storyteller.ai").await;
+      assert_exact_https_origin(&cors, "https://2d.snipebrowser.com").await;
+      assert_exact_https_origin(&cors, "https://2d.storyteller.invalid").await;
     }
   }
 

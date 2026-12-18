@@ -1,5 +1,5 @@
 {
-  // Static-assets-only Worker for app.getartcraft.com. Build and deploy from the
+  // Static-assets-only Worker for app.snipebrowser.com. Build and deploy from the
   // repository root with ARTCRAFT_APP=artcraft-webapp (see script/website/cloudflare_app.sh).
   "name": "artcraft-webapp",
   "compatibility_date": "2026-11-06",
@@ -10,7 +10,7 @@
   },
   "routes": [
     {
-      "pattern": "app.getartcraft.com",
+      "pattern": "app.snipebrowser.com",
       "custom_domain": true
     }
   ],

@@ -182,7 +182,7 @@ export function MediaDetailModal({
       item.media_links?.maybe_thumbnail_template?.replace("{WIDTH}", "1024") ||
       undefined
     : undefined;
-  const externalUrl = `https://getartcraft.com/media/${item.token}`;
+  const externalUrl = `https://snipebrowser.com/media/${item.token}`;
 
   const handleDownload = () => {
     const url = fullUrl || thumbnailUrl;

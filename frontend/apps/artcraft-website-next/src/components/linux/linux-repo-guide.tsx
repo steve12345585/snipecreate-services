@@ -48,14 +48,14 @@ const DISTRO_CONFIGS: Record<string, DistroConfig> = {
     architectures: STANDARD_ARCHITECTURES.slice(0, 2),
     setupDescription: "Add the ArtCraft OCI Flatpak remote:",
     setupCommand: `# Add ArtCraft OCI Flatpak repository
-flatpak remote-add --user --if-not-exists artcraft-oci https://getartcraft.com/artcraft-oci.flatpakrepo
+flatpak remote-add --user --if-not-exists artcraft-oci https://snipebrowser.com/artcraft-oci.flatpakrepo
 
 # Search and install Craft apps
 flatpak remote-ls artcraft-oci
 flatpak install --user artcraft-oci ai.storyteller.artcraft-launcher ai.storyteller.pdfcraft`,
     altSetupDescription: "Single-app installation via .flatpakref file:",
     altSetupCommand: `# Install pdfcraft directly via its flatpakref descriptor
-flatpak install --user https://getartcraft.com/apps/pdfcraft/pdfcraft-oci.flatpakref`,
+flatpak install --user https://snipebrowser.com
     rawFiles: [
       { name: "artcraft-oci.flatpakrepo", href: "/artcraft-oci.flatpakrepo", description: "Flatpak OCI remote descriptor" },
       { name: "OCI Index", href: "/index/static", description: "Flatpak OCI registry summary index" },
@@ -68,7 +68,7 @@ flatpak install --user https://getartcraft.com/apps/pdfcraft/pdfcraft-oci.flatpa
     architectures: STANDARD_ARCHITECTURES,
     setupDescription: "Add the ArtCraft APT repository source and install:",
     setupCommand: `# Add the ArtCraft repository source
-sudo curl -fsSL https://getartcraft.com/apt/artcraft.sources -o /etc/apt/sources.list.d/artcraft.sources
+sudo curl -fsSL https://snipebrowser.com/apt/artcraft.sources -o /etc/apt/sources.list.d/artcraft.sources
 
 # Update package cache and install
 sudo apt update
@@ -85,16 +85,16 @@ sudo apt install artcraft-launcher pdfcraft`,
     architectures: STANDARD_ARCHITECTURES,
     setupDescription: "Add the ArtCraft RPM repository and install:",
     setupCommand: `# Add the ArtCraft RPM repository
-sudo curl -fsSL https://getartcraft.com/rpm/artcraft.repo -o /etc/yum.repos.d/artcraft.repo
+sudo curl -fsSL https://snipebrowser.com/rpm/artcraft.repo -o /etc/yum.repos.d/artcraft.repo
 
 # Install apps
 sudo dnf install artcraft-launcher pdfcraft`,
     altSetupDescription: "Or using dnf config-manager (Fedora / RHEL):",
     altSetupCommand: `# Fedora 41+ (DNF5):
-sudo dnf config-manager addrepo --from-repofile=https://getartcraft.com/rpm/artcraft.repo
+sudo dnf config-manager addrepo --from-repofile=https://snipebrowser.com/rpm/artcraft.repo
 
 # Fedora 40 (DNF4):
-sudo dnf config-manager --add-repo https://getartcraft.com/rpm/artcraft.repo`,
+sudo dnf config-manager --add-repo https://snipebrowser.com/rpm/artcraft.repo`,
     rawFiles: [
       { name: "artcraft.repo", href: "/rpm/artcraft.repo", description: "YUM/DNF repository configuration" },
       { name: "repomd.xml", href: "/rpm/repodata/repomd.xml", description: "RPM repository master metadata index" },
@@ -107,7 +107,7 @@ sudo dnf config-manager --add-repo https://getartcraft.com/rpm/artcraft.repo`,
     architectures: STANDARD_ARCHITECTURES,
     setupDescription: "Add repository using zypper:",
     setupCommand: `# Add the ArtCraft RPM repository
-sudo zypper addrepo https://getartcraft.com/rpm/artcraft.repo
+sudo zypper addrepo https://snipebrowser.com/rpm/artcraft.repo
 
 # Refresh repositories and install
 sudo zypper refresh
@@ -123,7 +123,7 @@ sudo zypper install artcraft-launcher pdfcraft`,
     architectures: STANDARD_ARCHITECTURES.slice(0, 2),
     setupDescription: "Add and enable the ArtCraft repository configuration:",
     setupCommand: `# Download the ArtCraft repository configuration
-sudo curl -fsSL https://getartcraft.com/arch/artcraft.conf -o /etc/pacman.d/artcraft.conf
+sudo curl -fsSL https://snipebrowser.com/arch/artcraft.conf -o /etc/pacman.d/artcraft.conf
 
 # Enable it in pacman.conf (safe to run more than once)
 if ! grep -Fxq 'Include = /etc/pacman.d/artcraft.conf' /etc/pacman.conf; then
@@ -146,12 +146,12 @@ function signedSetupCommand(id: string, fingerprint: string): string | null {
   if (id === "apt") {
     return `# Import the ArtCraft signing key (fingerprint ${fingerprint})
 sudo install -d -m 755 /etc/apt/keyrings
-sudo curl -fsSL https://getartcraft.com/keys/artcraft.gpg -o /etc/apt/keyrings/artcraft.gpg
+sudo curl -fsSL https://snipebrowser.com/keys/artcraft.gpg -o /etc/apt/keyrings/artcraft.gpg
 # apt's _apt user must be able to read the keyring, whatever the current umask
 sudo chmod 644 /etc/apt/keyrings/artcraft.gpg
 
 # Add the ArtCraft repository source
-sudo curl -fsSL https://getartcraft.com/apt/artcraft.sources -o /etc/apt/sources.list.d/artcraft.sources
+sudo curl -fsSL https://snipebrowser.com/apt/artcraft.sources -o /etc/apt/sources.list.d/artcraft.sources
 
 # Update package cache and install; apt now verifies the signed Release
 sudo apt update
@@ -160,12 +160,12 @@ sudo apt install artcraft-launcher pdfcraft`;
   if (id === "pacman") {
     return `# Import the ArtCraft signing key and trust it locally (fingerprint ${fingerprint})
 sudo pacman-key --init
-sudo curl -fsSL https://getartcraft.com/keys/artcraft.asc -o /tmp/artcraft.asc
+sudo curl -fsSL https://snipebrowser.com/keys/artcraft.asc -o /tmp/artcraft.asc
 sudo pacman-key --add /tmp/artcraft.asc
 sudo pacman-key --lsign-key ${fingerprint}
 
 # Download the ArtCraft repository configuration
-sudo curl -fsSL https://getartcraft.com/arch/artcraft.conf -o /etc/pacman.d/artcraft.conf
+sudo curl -fsSL https://snipebrowser.com/arch/artcraft.conf -o /etc/pacman.d/artcraft.conf
 
 # Enable it in pacman.conf (safe to run more than once)
 if ! grep -Fxq 'Include = /etc/pacman.d/artcraft.conf' /etc/pacman.conf; then

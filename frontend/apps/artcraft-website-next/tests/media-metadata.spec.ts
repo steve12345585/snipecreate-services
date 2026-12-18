@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { wav } from "./fixtures/audio";
 
 const CDN = "https://media-fixture.invalid";
-const SITE = "https://getartcraft.com";
+const SITE = "https://snipebrowser.com";
 const CRAWLERS = [
   ["Discord", "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)"],
   ["Twitter", "Twitterbot/1.0"],

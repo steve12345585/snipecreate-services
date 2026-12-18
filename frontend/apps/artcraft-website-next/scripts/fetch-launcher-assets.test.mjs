@@ -28,7 +28,7 @@ function fixture(t) {
   const filename = "photocraft-" + hash + ".png";
   writeFileSync(join(repo, "app-icons", filename), icon);
   writeFileSync(join(repo, "app-icons/ATTRIBUTION.md"), "icon attribution");
-  writeFileSync(join(repo, "catalog.toml"), '[[apps]]\nid = "photocraft"\nicon_url = "https://getartcraft.com/launcher-app-icons/' + filename + '"\nicon_sha256 = "' + hash + '"\n[[apps.details.shots]]\nurl = "https://getartcraft.com/launcher-screenshots/v1/photocraft/demo.jpg"\n');
+  writeFileSync(join(repo, "catalog.toml"), '[[apps]]\nid = "photocraft"\nicon_url = "https://snipebrowser.com/launcher-app-icons/' + filename + '"\nicon_sha256 = "' + hash + '"\n[[apps.details.shots]]\nurl = "https://snipebrowser.com/launcher-screenshots/v1/photocraft/demo.jpg"\n');
   writeFileSync(join(repo, "ignored.js"), "not a deployable asset");
   git("add", "."); git("commit", "-m", "Catalog");
   return { repo, outDir, git, filename };

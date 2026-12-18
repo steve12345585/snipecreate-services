@@ -57,7 +57,7 @@ The in-app help menu shows this bundled copy.
 
 The public website (`apps/artcraft-website-next`) is a standalone Next.js app
 with its own copy of the posts in `src/content/news/`; add a post there too for
-it to appear at `getartcraft.com/news`.
+it to appear at `snipebrowser.com/news`.
 
 ## Tips
 

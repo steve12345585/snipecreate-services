@@ -15,7 +15,7 @@ import Seo from "../../components/seo";
 const MAX_REFERRAL_CODES = 5;
 const REFERRAL_CODE_MAX_LENGTH = 30;
 const REFERRAL_CODE_REGEX = /^[A-Za-z0-9._-]+$/;
-const SHARE_ORIGIN = "https://getartcraft.com";
+const SHARE_ORIGIN = "https://snipebrowser.com";
 
 export default function Referrals() {
   const navigate = useNavigate();

@@ -33,7 +33,7 @@ const PLAN_STYLE: Record<
 };
 const PLAN_BUTTON_CLASSES =
   "h-11 w-full text-[11px] rounded-none bg-[var(--plan)] hover:bg-[var(--plan)] text-white hover:opacity-90";
-const CONTACT_EMAIL = "hello@storyteller.ai";
+const CONTACT_EMAIL = "hello@snipebrowser.com";
 const ENTERPRISE_FEATURES = [
   "Bespoke credit allocation",
   "Secure models",

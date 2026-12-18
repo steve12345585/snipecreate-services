@@ -24,7 +24,7 @@ pub async fn send_password_reset_email(
 
   let from_address = match args.domain_branding {
     DomainBranding::ArtCraftDotAi |
-    DomainBranding::GetArtCraft => "ArtCraft <noreply@getartcraft.com>",
+    DomainBranding::GetArtCraft => "ArtCraft <noreply@snipebrowser.com>",
     DomainBranding::FakeYou => "FakeYou <noreply@fakeyou.com>",
     DomainBranding::Storyteller => "FakeYou <noreply@fakeyou.com>",
   };

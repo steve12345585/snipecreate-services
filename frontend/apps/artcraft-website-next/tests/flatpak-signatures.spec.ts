@@ -139,7 +139,7 @@ test.describe("Flatpak OCI signatures", () => {
   test("serves verifiable signatures from the lookaside route", async () => {
     const [digest] = (await getFlatpakOciImageDigests("storytold/pdfcraft"))!;
     const response = await getLookasideSignature(
-      new Request(`https://getartcraft.com/oci-signatures/storytold/pdfcraft@sha256=${digest.slice(7)}/signature-1`),
+      new Request(`https://snipebrowser.com/oci-signatures/storytold/pdfcraft@sha256=${digest.slice(7)}/signature-1`),
       { params: Promise.resolve({ path: ["storytold", `pdfcraft@sha256=${digest.slice(7)}`, "signature-1"] }) },
     );
 
@@ -153,13 +153,13 @@ test.describe("Flatpak OCI signatures", () => {
 
     // Only one signature exists per image; Flatpak stops asking when signature-2 is missing.
     const second = await getLookasideSignature(
-      new Request(`https://getartcraft.com/oci-signatures/storytold/pdfcraft@sha256=${digest.slice(7)}/signature-2`),
+      new Request(`https://snipebrowser.com/oci-signatures/storytold/pdfcraft@sha256=${digest.slice(7)}/signature-2`),
       { params: Promise.resolve({ path: ["storytold", `pdfcraft@sha256=${digest.slice(7)}`, "signature-2"] }) },
     );
     expect(second.status).toBe(404);
 
     const unknown = await getLookasideSignature(
-      new Request(`https://getartcraft.com/oci-signatures/other/app@sha256=${"e".repeat(64)}/signature-1`),
+      new Request(`https://snipebrowser.com/oci-signatures/other/app@sha256=${"e".repeat(64)}/signature-1`),
       { params: Promise.resolve({ path: ["other", `app@sha256=${"e".repeat(64)}`, "signature-1"] }) },
     );
     expect(unknown.status).toBe(404);
@@ -170,30 +170,30 @@ test.describe("Flatpak OCI signatures", () => {
     const expectedKey = Buffer.from(publicKey.write()).toString("base64");
 
     const repo = await (
-      await getFlatpakRepoDescriptor(new Request("https://getartcraft.com/artcraft-oci.flatpakrepo"))
+      await getFlatpakRepoDescriptor(new Request("https://snipebrowser.com/artcraft-oci.flatpakrepo"))
     ).text();
-    expect(repo).toContain("Url=oci+https://getartcraft.com");
+    expect(repo).toContain("Url=oci+https://snipebrowser.com");
     expect(repo).toContain(`GPGKey=${expectedKey}`);
-    expect(repo).toContain("SignatureLookaside=https://getartcraft.com/oci-signatures");
+    expect(repo).toContain("SignatureLookaside=https://snipebrowser.com/oci-signatures");
     expect(repo).not.toContain("GPGVerify=false");
 
     const ref = await (
       await getFlatpakRef(
-        new Request("https://getartcraft.com/apps/pdfcraft/pdfcraft-oci.flatpakref"),
+        new Request("https://snipebrowser.com"),
         { params: Promise.resolve({ slug: "pdfcraft", filename: "pdfcraft-oci.flatpakref" }) },
       )
     ).text();
     expect(ref).toContain("Name=ai.storyteller.pdfcraft");
     expect(ref).toContain(`GPGKey=${expectedKey}`);
-    expect(ref).toContain("SignatureLookaside=https://getartcraft.com/oci-signatures");
+    expect(ref).toContain("SignatureLookaside=https://snipebrowser.com/oci-signatures");
   });
 
   test("leaves the remote unsigned when no signing key is configured", async () => {
     delete process.env.LINUX_SIGNING_KEY;
 
-    expect(await getFlatpakSignatureDescriptor("https://getartcraft.com")).toEqual([]);
+    expect(await getFlatpakSignatureDescriptor("https://snipebrowser.com")).toEqual([]);
     const repo = await (
-      await getFlatpakRepoDescriptor(new Request("https://getartcraft.com/artcraft-oci.flatpakrepo"))
+      await getFlatpakRepoDescriptor(new Request("https://snipebrowser.com/artcraft-oci.flatpakrepo"))
     ).text();
     expect(repo).toContain("GPGVerify=false");
     expect(repo).not.toContain("GPGKey=");

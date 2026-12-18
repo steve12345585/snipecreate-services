@@ -61,7 +61,7 @@ fn match_possible_hostname(maybe_hostname: Option<&str>) -> Option<DomainBrandin
     None => return None,
   };
   match hostname {
-    host if host.contains("artcraft.ai") => Some(DomainBranding::ArtCraftDotAi),
+    host if host.contains("artcraft.invalid") => Some(DomainBranding::ArtCraftDotAi),
     host if host.contains("getartcraft") => Some(DomainBranding::GetArtCraft),
     host if host.contains("fakeyou") => Some(DomainBranding::FakeYou),
     host if host.contains("storyteller") => Some(DomainBranding::Storyteller),
@@ -81,7 +81,7 @@ mod tests {
     #[test]
     fn getartcraft_dot_com() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://getartcraft.com"))
+          .insert_header(("origin", "https://snipebrowser.com"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::GetArtCraft));
     }
@@ -89,7 +89,7 @@ mod tests {
     #[test]
     fn api_dot_getartcraft_dot_com() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://api.getartcraft.com"))
+          .insert_header(("origin", "https://api.snipebrowser.com"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::GetArtCraft));
     }
@@ -98,7 +98,7 @@ mod tests {
     #[test]
     fn artcraft_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://artcraft.ai"))
+          .insert_header(("origin", "https://artcraft.invalid"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::ArtCraftDotAi));
     }
@@ -106,7 +106,7 @@ mod tests {
     #[test]
     fn api_dot_artcraft_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://api.artcraft.ai"))
+          .insert_header(("origin", "https://api.artcraft.invalid"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::ArtCraftDotAi));
     }
@@ -130,7 +130,7 @@ mod tests {
     #[test]
     fn storyteller_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://storyteller.ai"))
+          .insert_header(("origin", "https://storyteller.invalid"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::Storyteller));
     }
@@ -138,7 +138,7 @@ mod tests {
     #[test]
     fn api_dot_storyteller_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://api.storyteller.ai"))
+          .insert_header(("origin", "https://api.storyteller.invalid"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::Storyteller));
     }
@@ -149,7 +149,7 @@ mod tests {
 
     fn getartcraft_dot_com() {
       let request = TestRequest::get()
-          .insert_header(("host", "getartcraft.com"))
+          .insert_header(("host", "snipebrowser.com"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::GetArtCraft));
     }
@@ -157,7 +157,7 @@ mod tests {
     #[test]
     fn api_dot_getartcraft_dot_com() {
       let request = TestRequest::get()
-          .insert_header(("host", "api.getartcraft.com"))
+          .insert_header(("host", "api.snipebrowser.com"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::GetArtCraft));
     }
@@ -181,7 +181,7 @@ mod tests {
     #[test]
     fn storyteller_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("host", "storyteller.ai"))
+          .insert_header(("host", "storyteller.invalid"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::Storyteller));
     }
@@ -189,7 +189,7 @@ mod tests {
     #[test]
     fn api_dot_storyteller_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("host", "api.storyteller.ai"))
+          .insert_header(("host", "api.storyteller.invalid"))
           .to_http_request();
       assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::Storyteller));
     }
@@ -217,7 +217,7 @@ mod tests {
 //    #[test]
 //    fn storyteller_dot_ai() {
 //      let request = TestRequest::get()
-//          .uri("https://storyteller.ai")
+//          .uri("https://storyteller.invalid")
 //          .to_http_request();
 //      assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::Storyteller));
 //    }
@@ -225,7 +225,7 @@ mod tests {
 //    #[test]
 //    fn api_dot_storyteller_dot_ai() {
 //      let request = TestRequest::get()
-//          .uri("https://api.storyteller.ai")
+//          .uri("https://api.storyteller.invalid")
 //          .to_http_request();
 //      assert_eq!(get_request_domain_branding(&request), Some(DomainBranding::Storyteller));
 //    }

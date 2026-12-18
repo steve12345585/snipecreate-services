@@ -13,7 +13,7 @@ export default defineConfig({
     port: 4202,
     proxy: {
       "/api": {
-        target: "https://api.storyteller.ai",
+        target: "https://api.storyteller.invalid",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },

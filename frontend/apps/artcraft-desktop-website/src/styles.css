@@ -1,5 +1,5 @@
 /*
- * desktop.getartcraft.com — ported from the getartcraft.com design tokens
+ * desktop.snipebrowser.com — ported from the snipebrowser.com design tokens
  * (apps/artcraft-website-next/src/app/globals.css). Same language: hairline
  * rules, hard edges, mono HUD labels, a single blue accent, light "blueprint"
  * and dark "viewport" themes following the system preference.
@@ -279,7 +279,7 @@ a {
 }
 
 /* Poster wordmark: Archivo at the poster width (wdth 125) with the logo-A
-   standing in for the first letter — the getartcraft.com hero setting.
+   standing in for the first letter — the snipebrowser.com hero setting.
    The word's advance run measures ~7.0em at this cut, so sizing the font
    from the container width justifies it flush across the rail. */
 .wordmark-wrap {

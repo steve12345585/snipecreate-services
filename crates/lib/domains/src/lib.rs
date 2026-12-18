@@ -3,7 +3,7 @@
 //! ```
 //! use domains::artcraft::ARTCRAFT_DESKTOP;
 //!
-//! assert_eq!(ARTCRAFT_DESKTOP.https_link_without_path(), "https://desktop.getartcraft.com");
+//! assert_eq!(ARTCRAFT_DESKTOP.https_link_without_path(), "https://desktop.snipebrowser.com");
 //! ```
 //!
 //! Enable the `url` feature for `Domain::https_url()`, a cached `&'static url::Url`.

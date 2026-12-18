@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const ini = `[Flatpak Repo]
 Title=ArtCraft OCI
 Url=oci+${baseUrl}
-Homepage=https://getartcraft.com/
+Homepage=https://snipebrowser.com/
 Comment=Official ArtCraft OCI Flatpak repository
 Description=Open-source creative apps for Linux distributed via GitHub Container Registry
 ${signatureEntries.length > 0 ? `${signatureEntries.join("\n")}\n` : "GPGVerify=false\n"}`;

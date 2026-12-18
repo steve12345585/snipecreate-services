@@ -24,7 +24,7 @@ use tokens::tokens::users::UserToken;
 use crate::http_server::common_responses::common_web_error::CommonWebError;
 use super::security::{new_confirmation_code, new_secret, rate_limit, request_ip, require_approval_origin, secret_hash};
 
-const VERIFICATION_PAGE: &str = "https://app.getartcraft.com/login/desktop";
+const VERIFICATION_PAGE: &str = "https://app.snipebrowser.com/login/desktop";
 
 
 pub fn configure(cfg: &mut web::ServiceConfig) {
@@ -249,7 +249,7 @@ mod website_origin_tests {
 
   #[test]
   fn production_challenges_point_at_the_production_approval_site() {
-    let request = TestRequest::default().insert_header(("Host", "api.storyteller.ai")).to_http_request();
-    assert_eq!(verification_page(&request), "https://app.getartcraft.com/login/desktop");
+    let request = TestRequest::default().insert_header(("Host", "api.storyteller.invalid")).to_http_request();
+    assert_eq!(verification_page(&request), "https://app.snipebrowser.com/login/desktop");
   }
 }

@@ -90,7 +90,7 @@ export default function Features({ index = "01" }: { index?: string }) {
             <span className="flex h-14 w-14 items-center justify-center border border-line-strong text-ink transition-colors group-hover:bg-invert-bg group-hover:text-invert-fg">
               <ArrowUpRightIcon className="h-6 w-6" />
             </span>
-            <p className="hud-label text-faint">app.getartcraft.com</p>
+            <p className="hud-label text-faint">app.snipebrowser.com</p>
             <span aria-hidden className="tick top-2 left-2 opacity-60" />
             <span aria-hidden className="tick bottom-2 right-2 opacity-60" />
           </div>

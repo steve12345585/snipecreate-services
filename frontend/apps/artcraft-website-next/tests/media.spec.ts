@@ -24,7 +24,7 @@ test("direct shared image URL loads without login and survives refresh", async (
   await expect.poll(() => page.getByAltText("Fixture image").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1);
   await expect(page.getByText("@fixture_artist")).toBeVisible();
   await expect(page.getByText("1 × 1", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Open in ArtCraft" })).toHaveAttribute("href", "https://app.getartcraft.com/media/m_fixture_image");
+  await expect(page.getByRole("link", { name: "Open in ArtCraft" })).toHaveAttribute("href", "https://app.snipebrowser.com/media/m_fixture_image");
   await page.reload();
   await expect(page.getByAltText("Fixture image")).toBeVisible();
 });

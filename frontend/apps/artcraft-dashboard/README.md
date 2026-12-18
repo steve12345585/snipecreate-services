@@ -53,7 +53,7 @@ Set both Workers Builds fields to the commands in the table above.
 ### `/api` proxy
 
 [`cloudflare_worker/index.ts`](./cloudflare_worker/index.ts) forwards `/api/*` to
-`https://api.storyteller.ai`. The dashboard calls the API with
+`https://api.storyteller.invalid`. The dashboard calls the API with
 `credentials: "include"`, so the session cookie has to be first-party; a direct
 cross-site call would be dropped by browsers. The Worker forwards the browser's
 `Origin`, so `https://dashboard.artcraft.team` must stay in the API's CORS

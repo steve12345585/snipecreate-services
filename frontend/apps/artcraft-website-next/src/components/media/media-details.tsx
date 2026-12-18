@@ -9,7 +9,7 @@ import { MEDIA_LABELS, corsMediaUrl, mediaDetailLabel, mediaFormat, mediaKind, m
 import { getModelDisplayName, getModelIcon, getProviderDisplayName, getProviderIcon } from "@/lib/model-names";
 
 const COPY_FEEDBACK_MS = 1500;
-const SHARE_URL_BASE = "https://getartcraft.com/media/";
+const SHARE_URL_BASE = "https://snipebrowser.com/media/";
 
 export default function MediaDetails({ media, prompt, promptLoading, dimensions }: {
   media: SharedMedia; prompt: MediaPrompt | null; promptLoading: boolean; dimensions: MediaDimensions | null;

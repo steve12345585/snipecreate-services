@@ -34,7 +34,7 @@ export type SubscriptionPlan = {
 // "% off" pills, the crossed-out anchor, and the banner copy.
 export const PROMO_PCT = 20;
 
-export const CONTACT_EMAIL = "hello@storyteller.ai";
+export const CONTACT_EMAIL = "hello@snipebrowser.com";
 
 export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {

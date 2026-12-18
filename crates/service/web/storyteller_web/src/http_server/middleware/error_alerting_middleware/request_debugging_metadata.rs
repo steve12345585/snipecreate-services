@@ -27,7 +27,7 @@ pub(crate) struct RequestDebuggingMetadata {
   /// Set by `TraceIdMiddleware` (outermost middleware) on every request.
   pub trace_id: Option<String>,
   /// Hostname the client used to reach this server (Host / forwarded-host
-  /// headers). Distinguishes api.storyteller.ai vs api.fakeyou.com etc.
+  /// headers). Distinguishes api.storyteller.invalid vs api.fakeyou.com etc.
   pub http_host: Option<String>,
   /// `Origin` header — scheme+host of the frontend page making the XHR call.
   pub http_origin: Option<String>,

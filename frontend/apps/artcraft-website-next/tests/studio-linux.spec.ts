@@ -15,7 +15,7 @@ test("Studio Linux catalog matches every package target and keeps all three plat
   expect(DOWNLOAD_VERSIONS.LINUX).toBe(ARTCRAFT_STUDIO_RELEASE.version);
   expect(DOWNLOAD_LINKS.WINDOWS).toContain(`artcraft-v${ARTCRAFT_STUDIO_RELEASE.version}/ArtCraft_${ARTCRAFT_STUDIO_RELEASE.version}_x64-setup.exe`);
   expect(DOWNLOAD_LINKS.MACOS).toContain(`artcraft-v${ARTCRAFT_STUDIO_RELEASE.version}/ArtCraft_${ARTCRAFT_STUDIO_RELEASE.version}_universal.dmg`);
-  expect(getFlatpakOciAppIds()).toContain("ai.artcraft.app");
+  expect(getFlatpakOciAppIds()).toContain("ai.artcraft.invalid");
   const downloads = artcraftStudioDownloads();
   for (const arch of ["x86_64", "aarch64", "riscv64"]) {
     const formats = arch === "riscv64" ? ["deb", "rpm", "tar.gz"]
@@ -55,8 +55,8 @@ test("Studio APT and RPM repositories use the ArtCraft tag and WebKit dependenci
     expect(studio!.debAssets.find((asset) => asset.arch === "riscv64")!.depends).toContain("2.39");
     expect(studio!.archAssets).toHaveLength(2);
     const pacmanDesc = generatePacmanDesc(studio!, studio!.archAssets[0]);
-    expect(pacmanDesc).toContain("%NAME%\nai.artcraft.app\n");
-    expect(pacmanDesc).toContain("%BASE%\nai.artcraft.app\n");
+    expect(pacmanDesc).toContain("%NAME%\nai.artcraft.invalid\n");
+    expect(pacmanDesc).toContain("%BASE%\nai.artcraft.invalid\n");
     expect(requests).toContain("https://github.com/storytold/artcraft/releases/download/artcraft-v0.41.1/SHA256SUMS.txt");
   } finally {
     globalThis.fetch = originalFetch;

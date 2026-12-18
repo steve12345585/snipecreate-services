@@ -7,7 +7,7 @@ import {
 
 export { formatAspectRatio, formatDuration, formatResolution };
 
-export const SHARE_URL_BASE = "https://getartcraft.com/media/";
+export const SHARE_URL_BASE = "https://snipebrowser.com/media/";
 export const COPY_FEEDBACK_DURATION = 1500;
 
 const VIDEO_EXTENSIONS = [".mp4", ".webm", ".mov", ".avi", ".mkv", ".m4v"];

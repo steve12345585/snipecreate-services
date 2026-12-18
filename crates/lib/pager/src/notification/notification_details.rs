@@ -39,7 +39,7 @@ pub struct NotificationDetails {
 
   /// Hostname the client used to reach this server (from the `Host` or
   /// forwarded-host headers), if any. Useful when a server is reachable
-  /// via multiple domains (eg. api.storyteller.ai, api.fakeyou.com).
+  /// via multiple domains (eg. api.storyteller.invalid, api.fakeyou.com).
   pub(crate) http_host: Option<String>,
 
   /// `Origin` header of the request, if any. For browser XHR/fetch this is

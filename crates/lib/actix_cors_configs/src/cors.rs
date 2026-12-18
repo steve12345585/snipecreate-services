@@ -112,15 +112,15 @@ mod tests {
     let origins = [
       // Backends (same-origin browser requests still carry an Origin header).
       "https://api.fakeyou.com",
-      "https://api.storyteller.ai",
+      "https://api.storyteller.invalid",
       // Products
       "https://fakeyou.com",
-      "https://storyteller.ai",
-      "https://app.getartcraft.com",
-      "https://getartcraft.com",
-      "https://www.getartcraft.com",
-      "https://artcraft.ai",
-      "https://www.artcraft.ai",
+      "https://storyteller.invalid",
+      "https://app.snipebrowser.com",
+      "https://snipebrowser.com",
+      "https://www.snipebrowser.com",
+      "https://artcraft.invalid",
+      "https://www.artcraft.invalid",
       "https://dashboard.artcraft.team",
       "https://artcraft-dashboard.netlify.app",
       "https://realseedance.com",
@@ -147,8 +147,8 @@ mod tests {
 
     // PUT is used by e.g. the folders routes (rename/star/color_code/cover_image).
     for method in ["GET", "POST", "PUT", "DELETE"] {
-      assert_preflight_method_ok(&production_cors, "https://app.getartcraft.com", method).await;
-      assert_preflight_method_ok(&production_cors, "https://storyteller.ai", method).await;
+      assert_preflight_method_ok(&production_cors, "https://app.snipebrowser.com", method).await;
+      assert_preflight_method_ok(&production_cors, "https://storyteller.invalid", method).await;
     }
   }
 
@@ -157,7 +157,7 @@ mod tests {
     let production_cors = build_cors_config(ServerEnvironment::Production);
 
     for method in ["PATCH", "TRACE", "CONNECT"] {
-      assert_preflight_method_invalid(&production_cors, "https://app.getartcraft.com", method).await;
+      assert_preflight_method_invalid(&production_cors, "https://app.snipebrowser.com", method).await;
     }
   }
 
@@ -215,13 +215,13 @@ mod tests {
     let production_cors = build_cors_config(ServerEnvironment::Production);
 
     // Valid Origin
-    assert_origin_ok(&production_cors, "https://storyteller.ai").await;
-    assert_origin_ok(&production_cors, "https://api.storyteller.ai").await;
-    assert_origin_ok(&production_cors, "https://staging.storyteller.ai").await;
+    assert_origin_ok(&production_cors, "https://storyteller.invalid").await;
+    assert_origin_ok(&production_cors, "https://api.storyteller.invalid").await;
+    assert_origin_ok(&production_cors, "https://staging.storyteller.invalid").await;
 
     // Invalid Origin
-    assert_origin_invalid(&production_cors, "https://dev.storyteller.ai").await;
-    assert_origin_invalid(&production_cors, "http://dev.storyteller.ai").await;
+    assert_origin_invalid(&production_cors, "https://dev.storyteller.invalid").await;
+    assert_origin_invalid(&production_cors, "http://dev.storyteller.invalid").await;
   }
 
   #[actix_rt::test]
@@ -229,11 +229,11 @@ mod tests {
     let development_cors = build_cors_config(ServerEnvironment::Development);
 
     // Valid Origin
-    assert_origin_ok(&development_cors, "https://dev.storyteller.ai").await;
+    assert_origin_ok(&development_cors, "https://dev.storyteller.invalid").await;
     assert_origin_ok(&development_cors, "http://localhost:54321").await;
 
     // Invalid Origin
-    assert_origin_invalid(&development_cors, "https://storyteller.ai").await;
-    assert_origin_invalid(&development_cors, "https://staging.storyteller.ai").await;
+    assert_origin_invalid(&development_cors, "https://storyteller.invalid").await;
+    assert_origin_invalid(&development_cors, "https://staging.storyteller.invalid").await;
   }
 }

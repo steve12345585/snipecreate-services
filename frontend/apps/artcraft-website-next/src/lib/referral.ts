@@ -1,8 +1,8 @@
 // Landing-context tracking, ported from @storyteller/common. Persists the
 // referral username (?u=), referral code (?r=), landing URL, and referrer
-// to apex-domain cookies (shared across getartcraft.com subdomains) plus
+// to apex-domain cookies (shared across snipebrowser.com subdomains) plus
 // localStorage as a fallback, so signup attribution survives the hop from
-// the marketing site to app.getartcraft.com. BROWSER ONLY.
+// the marketing site to app.snipebrowser.com. BROWSER ONLY.
 //
 // First visit wins for landing URL / referrer; latest visit wins for
 // referral attribution so a fresh share link gets credit.
@@ -15,7 +15,7 @@ const REFERRER_KEY = "referral_referrer";
 const URL_MAX_LENGTH = 1024;
 const REFERRAL_CODE_MAX_LENGTH = 30;
 const COOKIE_MAX_AGE_DAYS = 90;
-const APEX_DOMAINS = ["getartcraft.com"];
+const APEX_DOMAINS = ["snipebrowser.com"];
 
 export function captureLandingContext(): void {
   try {

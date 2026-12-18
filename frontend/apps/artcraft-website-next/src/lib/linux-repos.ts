@@ -130,9 +130,9 @@ export function getRequestBaseUrl(request: Request): string {
   // Check the request URL hostname (direct requests or Netlify/Cloudflare edge URL)
   if (
     url.protocol === "https:" &&
-    (url.hostname === "getartcraft.com" ||
-      url.hostname === "getartcraft.dev" ||
-      url.hostname.endsWith(".getartcraft.dev") ||
+    (url.hostname === "snipebrowser.com" ||
+      url.hostname === "getartcraft.invalid" ||
+      url.hostname.endsWith(".getartcraft.invalid") ||
       url.hostname.endsWith(".workers.dev") ||
       /^deploy-preview-\d+--artcraft-website-next\.netlify\.app$/.test(url.hostname))
   ) {
@@ -142,7 +142,7 @@ export function getRequestBaseUrl(request: Request): string {
     return url.origin;
   }
 
-  return "https://getartcraft.com";
+  return "https://snipebrowser.com";
 }
 
 type NightlyRepoEntry = {
@@ -1138,11 +1138,11 @@ export async function generateAptPackages(arch: string): Promise<string> {
       `Section: ${app.section}`,
       "Priority: optional",
       `Architecture: ${asset.arch}`,
-      `Maintainer: ${app.name} maintainers <hello@storyteller.ai>`,
+      `Maintainer: ${app.name} maintainers <hello@snipebrowser.com>`,
       `Installed-Size: ${asset.installedSize}`,
       `Depends: ${asset.depends}`,
       ...(asset.recommends ? [`Recommends: ${asset.recommends}`] : []),
-      `Homepage: https://getartcraft.com/apps/${app.slug}`,
+      `Homepage: https://snipebrowser.com
       `Filename: pool/main/${app.slug}/${asset.filename}`,
       `Size: ${asset.size}`,
       `SHA256: ${asset.sha256}`,
@@ -1247,8 +1247,8 @@ function generateRpmPackageXml(
     <checksum type="sha256" pkgid="YES">${asset.sha256}</checksum>
     <summary>${escapeXml(app.name)}: ${escapeXml(app.description.slice(0, 80))}</summary>
     <description>${escapeXml(app.description)}</description>
-    <packager>ArtCraft Maintainers &lt;hello@storyteller.ai&gt;</packager>
-    <url>https://getartcraft.com/apps/${escapeXml(app.slug)}</url>
+    <packager>ArtCraft Maintainers &lt;hello@snipebrowser.com&gt;</packager>
+    <url>https://snipebrowser.com)}</url>
     <time file="${timestamp}" build="${timestamp}"/>
     <size package="${asset.size}" installed="${asset.installedSize}" archive="${asset.installedSize}"/>
     <location href="packages/${escapeXml(asset.filename)}"/>
@@ -1403,13 +1403,13 @@ export function buildTar(
 }
 
 /**
- * Returns the Pacman package name for a catalogued Linux app (`ai.artcraft.app` for ArtCraft Studio,
+ * Returns the Pacman package name for a catalogued Linux app (`ai.artcraft.invalid` for ArtCraft Studio,
  * and `ai.storyteller.<name>` for the Craft Launcher and Crafting Apps).
  */
 function pacmanPkgName(app: LinuxRepoApp, asset?: LinuxRepoApp["archAssets"][number]): string {
   if (asset?.pkgname) return asset.pkgname;
-  if (app.name === "artcraft") return "ai.artcraft.app";
-  if (app.name === "artcraft-nightly") return "ai.artcraft.app-nightly";
+  if (app.name === "artcraft") return "ai.artcraft.invalid";
+  if (app.name === "artcraft-nightly") return "ai.artcraft.invalid-nightly";
   return `ai.storyteller.${app.name}`;
 }
 
@@ -1460,7 +1460,7 @@ ${asset.installedSize}
 ${asset.sha256}
 
 %URL%
-https://getartcraft.com/apps/${app.slug}
+https://snipebrowser.com
 
 %LICENSE%
 MIT OR Apache-2.0
@@ -1472,7 +1472,7 @@ ${asset.arch}
 ${timestamp}
 
 %PACKAGER%
-ArtCraft Maintainers <hello@storyteller.ai>
+ArtCraft Maintainers <hello@snipebrowser.com>
 
 %CONFLICTS%
 ${app.name}

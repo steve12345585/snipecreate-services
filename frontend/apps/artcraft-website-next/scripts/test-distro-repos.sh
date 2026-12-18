@@ -20,7 +20,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET="${1:-all}"
 BASE_URL="${2:-${DEPLOY_URL:-${CLOUDFLARE_PREVIEW_URL:-${NETLIFY_PREVIEW_URL:-}}}}"
 if [[ -z "$BASE_URL" ]]; then
-  echo "Error: pass the deployment to test, e.g. ./scripts/test-distro-repos.sh arch https://getartcraft.com" >&2
+  echo "Error: pass the deployment to test, e.g. ./scripts/test-distro-repos.sh arch https://snipebrowser.com" >&2
   exit 2
 fi
 PKG_ARCH="${3:-}"

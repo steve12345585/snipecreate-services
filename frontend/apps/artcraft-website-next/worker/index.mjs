@@ -7,9 +7,9 @@ import {
   TUTORIAL_REDIRECTS,
 } from "./generated-catalog.mjs";
 
-const MEDIA_SHARE_ORIGIN = "https://getartcraft.com";
+const MEDIA_SHARE_ORIGIN = "https://snipebrowser.com";
 const MEDIA_SHELL_TOKEN = "__MEDIA_TOKEN__";
-const DEFAULT_API_HOST = "https://api.storyteller.ai";
+const DEFAULT_API_HOST = "https://api.storyteller.invalid";
 const PREVIEW_WIDTH = 1200;
 const APT_KEYRING_PATH = "/etc/apt/keyrings/artcraft.gpg";
 const OCI_SIGNATURE_LOOKASIDE_PATH = "/oci-signatures";
@@ -78,9 +78,9 @@ function getRequestBaseUrl(request) {
   }
   if (
     url.protocol === "https:" &&
-    (url.hostname === "getartcraft.com" ||
-      url.hostname === "getartcraft.dev" ||
-      url.hostname.endsWith(".getartcraft.dev") ||
+    (url.hostname === "snipebrowser.com" ||
+      url.hostname === "getartcraft.invalid" ||
+      url.hostname.endsWith(".getartcraft.invalid") ||
       url.hostname.endsWith(".workers.dev") ||
       /^deploy-preview-\d+--artcraft-website-next\.netlify\.app$/.test(url.hostname))
   ) {
@@ -89,7 +89,7 @@ function getRequestBaseUrl(request) {
   if ((url.hostname === "localhost" || url.hostname === "127.0.0.1") && url.protocol === "http:") {
     return url.origin;
   }
-  return "https://getartcraft.com";
+  return "https://snipebrowser.com";
 }
 
 /**
@@ -490,10 +490,10 @@ export default {
 
     // 1. Legacy & route redirects
     if (pathname === "/checkout_success") {
-      return Response.redirect("https://app.getartcraft.com/checkout/success", 307);
+      return Response.redirect("https://app.snipebrowser.com/checkout/success", 307);
     }
     if (pathname === "/checkout_cancel" || pathname === "/portal_closed") {
-      return Response.redirect("https://app.getartcraft.com/checkout/cancel", 307);
+      return Response.redirect("https://app.snipebrowser.com/checkout/cancel", 307);
     }
     if (pathname === "/apps/loopcraft" || pathname.startsWith("/images/apps/loopcraft/")) {
       return Response.redirect(new URL("/apps", url.origin).href, 308);
@@ -568,7 +568,7 @@ export default {
     if (pathname === "/artcraft-oci.flatpakrepo") {
       const baseUrl = getRequestBaseUrl(request);
       const sigLines = flatpakSignatureLines(baseUrl);
-      const ini = `[Flatpak Repo]\nTitle=ArtCraft OCI\nUrl=oci+${baseUrl}\nHomepage=https://getartcraft.com/\nComment=Official ArtCraft OCI Flatpak repository\nDescription=Open-source creative apps for Linux distributed via GitHub Container Registry\n${
+      const ini = `[Flatpak Repo]\nTitle=ArtCraft OCI\nUrl=oci+${baseUrl}\nHomepage=https://snipebrowser.com/\nComment=Official ArtCraft OCI Flatpak repository\nDescription=Open-source creative apps for Linux distributed via GitHub Container Registry\n${
         sigLines.length > 0 ? `${sigLines.join("\n")}\n` : "GPGVerify=false\n"
       }`;
       return new Response(ini, {

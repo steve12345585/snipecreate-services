@@ -20,9 +20,9 @@ pub fn get_request_signup_source_enum(http_request: &HttpRequest) -> Option<User
   match maybe_origin {
     Ok(Some(uri)) => {
       if let Some(host) = uri.host() {
-        if host.contains("getartcraft.com") {
+        if host.contains("snipebrowser.com") {
           return Some(UserSignupSource::ArtCraftGetWeb);
-        } else if host.contains("artcraft.ai") {
+        } else if host.contains("artcraft.invalid") {
           return Some(UserSignupSource::ArtCraftAiWeb);
         } else if host.contains("storyteller") {
           return Some(UserSignupSource::Storyteller);
@@ -57,7 +57,7 @@ mod tests {
     #[test]
     fn artcraft_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://artcraft.ai"))
+          .insert_header(("origin", "https://artcraft.invalid"))
           .to_http_request();
       assert_eq!(get_request_signup_source_enum(&request), Some(UserSignupSource::ArtCraftAiWeb));
     }
@@ -65,7 +65,7 @@ mod tests {
     #[test]
     fn get_artcraft_dot_com() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://getartcraft.com"))
+          .insert_header(("origin", "https://snipebrowser.com"))
           .to_http_request();
       assert_eq!(get_request_signup_source_enum(&request), Some(UserSignupSource::ArtCraftGetWeb));
     }
@@ -73,7 +73,7 @@ mod tests {
     #[test]
     fn api_dot_get_artcraft_dot_com() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://api.getartcraft.com"))
+          .insert_header(("origin", "https://api.snipebrowser.com"))
           .to_http_request();
       assert_eq!(get_request_signup_source_enum(&request), Some(UserSignupSource::ArtCraftGetWeb));
     }
@@ -97,7 +97,7 @@ mod tests {
     #[test]
     fn storyteller_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://storyteller.ai"))
+          .insert_header(("origin", "https://storyteller.invalid"))
           .to_http_request();
       assert_eq!(get_request_signup_source_enum(&request), Some(UserSignupSource::Storyteller));
     }
@@ -105,7 +105,7 @@ mod tests {
     #[test]
     fn api_dot_storyteller_dot_ai() {
       let request = TestRequest::get()
-          .insert_header(("origin", "https://api.storyteller.ai"))
+          .insert_header(("origin", "https://api.storyteller.invalid"))
           .to_http_request();
       assert_eq!(get_request_signup_source_enum(&request), Some(UserSignupSource::Storyteller));
     }

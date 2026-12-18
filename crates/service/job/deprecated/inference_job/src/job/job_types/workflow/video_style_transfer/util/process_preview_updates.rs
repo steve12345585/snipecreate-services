@@ -568,7 +568,7 @@ impl PreviewProcessor {
   fn build_redis_update(&self) -> InferenceProgressDetailsResponse {
     let base_url = easyenv::get_env_string_or_default(
       "EPHEMERAL_BUCKET_BASE_URL",
-      "https://cdn.storyteller.ai/studio",
+      "https://cdn.storyteller.invalid/studio",
     );
     InferenceProgressDetailsResponse {
       expected_stages: 3,
@@ -596,7 +596,7 @@ impl PreviewProcessor {
   async fn persist_redis_update(&self) -> () {
     let base_url = easyenv::get_env_string_or_default(
       "EPHEMERAL_BUCKET_BASE_URL",
-      "https://cdn.storyteller.ai/studio",
+      "https://cdn.storyteller.invalid/studio",
     );
     let mut redis = match self.redis_pool.get() {
       Ok(r) => r,

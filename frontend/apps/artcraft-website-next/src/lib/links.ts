@@ -2,7 +2,7 @@
 // The marketing site links out to the webapp for all product features.
 
 // Canonical origin for metadata, sitemaps and share links.
-export const SITE_URL = "https://getartcraft.com";
+export const SITE_URL = "https://snipebrowser.com";
 
 /** Absolute URL for a site path; already-absolute URLs (media CDN) pass through. */
 export function siteUrl(path: string): string {
@@ -11,7 +11,7 @@ export function siteUrl(path: string): string {
 }
 
 export const WEBAPP_URL =
-  process.env.NEXT_PUBLIC_WEBAPP_URL ?? "https://app.getartcraft.com/";
+  process.env.NEXT_PUBLIC_WEBAPP_URL ?? "https://app.snipebrowser.com/";
 
 // Marketing media lives in this app's public/ directory so production and
 // deploy previews each serve their own assets. Override only for a media CDN.
@@ -28,14 +28,14 @@ export function mediaUrl(path: string): string {
 // Showcase clips are served straight from the R2 CDN, never proxied (proxying
 // bills their bandwidth to Netlify). The CDN sends Access-Control-Allow-Origin,
 // which the hero wall's WebGL video textures need.
-const CDN_MEDIA_BASE = "https://cdn-w.storyteller.ai";
+const CDN_MEDIA_BASE = "https://cdn-w.storyteller.invalid";
 
 export function cdnMediaUrl(path: string): string {
   return `${CDN_MEDIA_BASE}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export const SOCIAL_LINKS = {
-  DISCORD: "https://discord.gg/artcraft",
+  DISCORD: "https://discord.gg/vs3eh5YhX",
   YOUTUBE: "https://www.youtube.com/@OfficialArtCraftStudios",
   TIKTOK: "https://www.tiktok.com/@artcraft.studios",
   GITHUB: "https://github.com/storytold/artcraft",
@@ -44,4 +44,4 @@ export const SOCIAL_LINKS = {
   REDDIT: "https://www.reddit.com/r/ArtCraftAI/",
 } as const;
 
-export const SUPPORT_EMAIL = "hello@storyteller.ai";
+export const SUPPORT_EMAIL = "hello@snipebrowser.com";

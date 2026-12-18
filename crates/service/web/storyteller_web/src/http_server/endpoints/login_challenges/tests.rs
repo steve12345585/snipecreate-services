@@ -27,7 +27,7 @@ use crate::http_server::user_lookup::user_session::require_user_session::require
 use crate::http_server::user_lookup::user_session::session_utils::session_checker::SessionChecker;
 use super::{handlers, security};
 
-const ORIGIN: &str = "https://app.getartcraft.com";
+const ORIGIN: &str = "https://app.snipebrowser.com";
 const BROWSER_IP: &str = "198.51.100.20";
 
 #[actix_web::test]
@@ -36,7 +36,7 @@ async fn both_browser_sites_can_review_approve_and_decline() {
   let h = Harness::create().await;
   let app = test::init_service(App::new().app_data(web::Data::new(h.db.pool.clone())).app_data(web::Data::new(h.signer.clone())).configure(handlers::configure).route("/protected", web::get().to(protected))).await;
   let mut minted = 0;
-  for origin in ["https://getartcraft.com", "https://www.getartcraft.com", "https://app.getartcraft.com", "https://app-new.getartcraft.com"] {
+  for origin in ["https://snipebrowser.com", "https://www.snipebrowser.com", "https://app.snipebrowser.com", "https://app-new.snipebrowser.com"] {
     for approve in [false, true] {
       let created: CreateLoginChallengeResponse = test::read_body_json(post(&app, &h, "create", json!({}), false).await).await;
       let approval = approval_token(&created);

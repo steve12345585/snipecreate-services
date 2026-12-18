@@ -195,9 +195,9 @@ file (located at `/etc/hosts`) to include the following configuration lines:
 127.0.0.1    api.dev.fakeyou.com
 127.0.0.1    devproxy.fakeyou.com
 
-127.0.0.1    dev.storyteller.ai
-127.0.0.1    api.dev.storyteller.ai
-127.0.0.1    devproxy.storyteller.ai
+127.0.0.1    dev.storyteller.invalid
+127.0.0.1    api.dev.storyteller.invalid
+127.0.0.1    devproxy.storyteller.invalid
 ```
 
 ### (9) Install Redis

@@ -198,8 +198,8 @@ Production gateways can additionally enforce aggregate limits across replicas.
 A worker expires up to 1,000 abandoned challenges every 30 seconds. Audit retention
 is intentionally not an automatic purge policy in this change.
 
-Both browser applications implement `/login/desktop`: `https://getartcraft.com`
-(including `www`) and `https://app.getartcraft.com`. They share the approval UI in
+Both browser applications implement `/login/desktop`: `https://snipebrowser.com`
+(including `www`) and `https://app.snipebrowser.com`. They share the approval UI in
 `frontend/libs/login`. The API currently advertises the webapp URL. Local API
 requests advertise `http://localhost:4201/login/desktop`; the website also handles
 the route on port 4200. Run either frontend with `USE_LOCAL_API=1` so approval

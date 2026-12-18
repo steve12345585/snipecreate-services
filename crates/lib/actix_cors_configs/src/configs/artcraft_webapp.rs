@@ -28,8 +28,8 @@ mod tests {
   async fn webapp_domain() {
     for is_production in [true, false] {
       let cors = isolated_cors(add_artcraft_webapp, is_production);
-      assert_exact_https_origin(&cors, "https://app.getartcraft.com").await;
-      assert_exact_https_origin(&cors, "https://app-new.getartcraft.com").await;
+      assert_exact_https_origin(&cors, "https://app.snipebrowser.com").await;
+      assert_exact_https_origin(&cors, "https://app-new.snipebrowser.com").await;
     }
   }
 
